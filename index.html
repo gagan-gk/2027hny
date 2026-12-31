@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Nee kosam, 2027</title>
+<title>Nee kosam bro, 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;700;800&family=Hind+Guntur:wght@400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#07111f; --ink:#1d1a2b; --rice:#fbf6ea;
-  --haldi:#f5b82e; --kumkum:#b8263f; --leaf:#1f7a5c; --sky:#8fd0e8;
+  --haldi:#f5b82e; --kumkum:#b8263f; --sky:#8fd0e8;
   --display:"Baloo Tammudu 2",system-ui,sans-serif;
   --body:"Hind Guntur",system-ui,sans-serif;
   --hand:"Kalam",cursive;
@@ -25,22 +25,29 @@ button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 [hidden]{display:none!important}
 
-section{padding:80px 20px;background:linear-gradient(var(--a),var(--b));overflow:hidden}
-.wrap{max-width:680px;margin:0 auto;position:relative}
+section{padding:80px 20px;background:linear-gradient(var(--a),var(--b));overflow:hidden;position:relative}
+.wrap{max-width:680px;margin:0 auto;position:relative;z-index:1}
 h1,h2{font-family:var(--display);line-height:1.12;text-wrap:balance}
 h2{font-size:clamp(1.9rem,8vw,2.8rem);font-weight:700;margin-bottom:8px}
-.sub{max-width:34em;margin-bottom:26px;opacity:.92}
+.sub{max-width:34em;margin-bottom:26px;opacity:.94}
 .btn{background:var(--haldi);color:var(--ink);font-weight:600;padding:13px 22px;border-radius:12px;min-height:48px;transition:transform .15s}
 .btn:active{transform:scale(.95)}
 .btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .center{text-align:center}
 
-/* Clipart */
-.art{--s:56px;width:var(--s);height:var(--s);font-size:calc(var(--s)*.8);line-height:1.2;display:inline-block;vertical-align:middle;flex:none}
-.art.big{--s:92px;display:block;margin-bottom:10px;animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px) rotate(4deg)}}
+/* Real photos */
+.bg{position:absolute;inset:0;overflow:hidden}
+.bg img{width:100%;height:100%;object-fit:cover;display:block;animation:zoom 24s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:0;background:var(--shade)}
+@keyframes zoom{to{transform:scale(1.18)}}
 
-/* Scroll reveal */
+/* 3D clipart */
+.art{--s:60px;width:var(--s);height:var(--s);font-size:calc(var(--s)*.8);line-height:1.2;display:inline-block;vertical-align:middle;flex:none;object-fit:contain;filter:drop-shadow(0 7px 7px #0005)}
+.art.big{--s:116px;display:block;margin-bottom:12px;animation:float 4.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(5deg);filter:drop-shadow(0 20px 14px #0004)}}
+.rv.in .art{animation:pop .9s .15s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes pop{from{transform:scale(.2) rotate(-35deg);opacity:0}}
+
 .rv{opacity:0;transform:translateY(38px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.2,1.3,.4,1)}
 .rv.in{opacity:1;transform:none}
 
@@ -49,91 +56,95 @@ h2{font-size:clamp(1.9rem,8vw,2.8rem);font-weight:700;margin-bottom:8px}
 #toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,24px);background:var(--rice);color:var(--ink);padding:12px 18px;border-radius:12px;width:max-content;max-width:88vw;opacity:0;pointer-events:none;transition:.3s;z-index:60;box-shadow:0 6px 24px #0007}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* Incoming call screen */
-#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 38%,#1b3a5c,var(--night) 65%);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:24px;transition:opacity .8s,visibility .8s,transform .8s}
-#gate.gone{opacity:0;visibility:hidden;transform:scale(1.15)}
-#gate h1{font-size:2.3rem;margin-top:8px}
-#caller{position:relative;width:132px;height:132px;border-radius:50%;background:var(--rice);display:grid;place-items:center}
-#caller::before,#caller::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--haldi);animation:ring 2s ease-out infinite}
-#caller::after{animation-delay:1s}
+/* Incoming call */
+#gate{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#24435f,#101c2c 55%,#080d15);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:70px 24px 64px;transition:opacity .8s,visibility .8s,transform .8s}
+#gate.gone{opacity:0;visibility:hidden;transform:scale(1.12)}
+#gate h1{font-size:3rem;font-weight:700}
+#gate small{font-size:1rem;opacity:.8}
+#caller{position:relative;width:128px;height:128px;border-radius:50%;background:linear-gradient(145deg,#f7c75a,#c97b1d);color:#fff;display:grid;place-items:center;font:700 3rem/1 var(--display);box-shadow:0 14px 34px #0007}
+#caller::before,#caller::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff8;animation:ring 2.4s ease-out infinite}
+#caller::after{animation-delay:1.2s}
 @keyframes ring{to{transform:scale(2);opacity:0}}
-#caller .art{--s:78px;animation:shake .9s infinite}
-@keyframes shake{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(-13deg)}20%,40%{transform:rotate(13deg)}}
-.calls{display:flex;gap:22px}
-.calls .btn{min-width:124px}
-#open{background:#3fc598;animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.07)}}
-#cut{background:var(--kumkum);color:var(--rice)}
+.calls{display:flex;justify-content:space-between;width:min(100%,290px)}
+.calls button{display:grid;justify-items:center;gap:10px}
+.calls i{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 20px #0006}
+.calls svg{width:34px;height:34px;fill:#fff}
+#cut i{background:#e5383b}
+#cut svg{transform:rotate(135deg)}
+#open i{background:#2fb457;animation:buzz 1.5s infinite}
+@keyframes buzz{0%,55%,100%{transform:none}8%,24%,40%{transform:translateY(-7px) rotate(-11deg)}16%,32%,48%{transform:translateY(-7px) rotate(11deg)}}
 
 /* Hero */
-#hero{--a:#07111f;--b:#0f2138;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;position:relative}
-#rosette{position:absolute;width:min(150vw,820px);left:50%;top:50%;margin:calc(min(150vw,820px)/-2) 0 0 calc(min(150vw,820px)/-2);opacity:.28;pointer-events:none;animation:spin 140s linear infinite}
-#rosette path{fill:none;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.5s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite}
-@keyframes twinkle{50%{opacity:.15}}
-.shoot{position:absolute;top:12%;left:-140px;width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);animation:shoot 8s linear infinite}
-@keyframes shoot{0%,72%{transform:rotate(16deg) translateX(0);opacity:0}74%{opacity:1}90%,100%{transform:rotate(16deg) translateX(130vw);opacity:0}}
-.mini{position:absolute;bottom:-70px;width:28px;height:38px;border-radius:12px 12px 6px 6px;background:linear-gradient(#f7a53b,#ffe08a);box-shadow:0 0 26px #ffb84d;animation:up linear infinite}
-@keyframes up{50%{margin-left:34px}to{transform:translateY(-115vh) scale(.4);margin-left:-12px;opacity:.2}}
-#moon{position:absolute;top:26px;right:24px;width:60px;height:60px;border-radius:50%;background:#fff3cf;box-shadow:0 0 44px #ffe9a877,inset -9px -7px 0 #ecd9a2;z-index:2}
-.te{font-family:var(--display);font-size:1.25rem;color:var(--haldi);margin-bottom:8px}
+#hero{--a:#07111f;--b:#0f2138;--shade:linear-gradient(#07111fb0,#07111f80 45%,#0f2138);min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;text-shadow:0 2px 14px #000b}
+#hero .btn{text-shadow:none}
+#moon{position:absolute;top:22px;right:20px;z-index:2}
+#moon .art{--s:66px;filter:drop-shadow(0 0 20px #ffe9a8)}
+.te{font-family:var(--display);font-size:1.25rem;color:#ffd062;margin-bottom:8px}
 h1{font-size:clamp(2.5rem,12vw,4.8rem);font-weight:800}
 #clock{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px auto;max-width:460px}
 #clock b{display:block;font:800 clamp(3.2rem,17vw,6rem)/1 var(--display);font-variant-numeric:tabular-nums}
-#clock span{font-size:.95rem;opacity:.85}
+#clock span{font-size:.98rem}
 .tickpop{animation:tickpop .35s}
-@keyframes tickpop{40%{transform:scale(1.14);color:var(--haldi)}}
+@keyframes tickpop{40%{transform:scale(1.12)}}
 #arrived{font-size:1.2rem;margin:20px 0 26px}
 #ten{position:fixed;inset:0;z-index:39;display:grid;place-items:center;background:#07111fd9;pointer-events:none;font:800 58vw/1 var(--display);color:var(--haldi)}
 #ten b{animation:ten 1s ease-out}
 @keyframes ten{from{transform:scale(2.4);opacity:0}30%{transform:scale(1);opacity:1}}
 
-/* Night call */
+/* Night call phone */
 #call{--a:#0f2138;--b:#152745}
-#call svg{width:100%;display:block}
-#chat{min-height:330px;display:flex;flex-direction:column;gap:12px;margin:22px 0}
-.bub{max-width:80%;padding:12px 16px;border-radius:16px;animation:bub .5s cubic-bezier(.2,1.6,.4,1)}
-.bub.her{align-self:flex-start;background:var(--haldi);color:var(--ink);border-bottom-left-radius:3px;transform-origin:0 100%}
-.bub.me{align-self:flex-end;background:var(--sky);color:var(--ink);border-bottom-right-radius:3px;transform-origin:100% 100%}
+.phone{width:min(100%,350px);margin:0 auto 22px;background:linear-gradient(#17222f,#0a0e14);border:9px solid #20262f;border-radius:46px;box-shadow:0 0 0 2px #4b5563,0 30px 60px #000a;padding:14px 16px 24px;text-align:center}
+.phone .bar{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:600;padding:0 10px}
+.phone .bar::after{content:"";order:1;width:78px;height:22px;border-radius:12px;background:#000}
+.phone .bar span:last-child{order:2}
+.phone h3{font:700 1.8rem/1 var(--display);margin-top:24px}
+#timer{font-variant-numeric:tabular-nums;color:#7fe0a0}
+#wave{height:46px;display:flex;gap:4px;align-items:center;justify-content:center;margin:12px 0}
+#wave i{width:4px;height:100%;border-radius:4px;background:#7fe0a0;transform:scaleY(.12);animation:wave 1s ease-in-out infinite alternate}
+@keyframes wave{to{transform:scaleY(var(--h))}}
+#chat{min-height:350px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.bub{max-width:86%;padding:11px 15px;border-radius:18px;line-height:1.45;animation:bub .5s cubic-bezier(.2,1.6,.4,1)}
+.bub.her{align-self:flex-start;background:var(--rice);color:var(--ink);border-bottom-left-radius:4px;transform-origin:0 100%}
+.bub.me{align-self:flex-end;background:#a9e6bd;color:var(--ink);border-bottom-right-radius:4px;transform-origin:100% 100%}
 @keyframes bub{from{transform:scale(.2);opacity:0}}
 
 /* Letter */
 #letter{--a:#152745;--b:#1b2f52}
-#envelope{display:block;width:min(100%,360px);margin:0 auto;aspect-ratio:3/2;background:#ead9b5;border-radius:10px;position:relative;perspective:800px;box-shadow:0 14px 34px #0006;color:var(--ink);transition:transform .5s .6s,opacity .5s .6s}
-#envelope::before{content:"";position:absolute;inset:0;background:#d3bb87;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s}
-#envelope i{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px;width:64px;height:64px;border-radius:50%;background:var(--kumkum);color:var(--rice);display:grid;place-items:center;font:700 1.05rem var(--display);transition:.4s;animation:pulse 1.6s infinite}
+#envelope{display:block;width:min(100%,360px);margin:0 auto;aspect-ratio:3/2;background:linear-gradient(160deg,#f1e2c0,#dcc697);border-radius:8px;position:relative;perspective:800px;box-shadow:0 24px 44px #0008;color:var(--ink);transition:transform .5s .6s,opacity .5s .6s}
+#envelope::before{content:"";position:absolute;inset:0;background:linear-gradient(#e2cb98,#c9ae76);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s}
+#envelope i{position:absolute;left:50%;top:50%;margin:-34px 0 0 -34px;width:68px;height:68px;border-radius:47% 53% 50% 50%/52% 48% 54% 46%;background:radial-gradient(circle at 35% 30%,#e2556b,#a31c33 60%,#7c1023);box-shadow:0 5px 9px #0006,inset 0 0 0 6px #0002;color:#ffe9ec;display:grid;place-items:center;font:700 1.05rem var(--display);transition:.4s;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
 #envelope span{position:absolute;bottom:12px;left:0;right:0;font-family:var(--hand);font-size:1.15rem}
 #envelope.open::before{transform:rotateX(180deg)}
 #envelope.open i{opacity:0;animation:none;transform:scale(2)}
 #envelope.open{transform:translateY(50px) scale(.9);opacity:0}
-#paper{background:var(--rice);color:var(--ink);font:400 1.18rem/1.75 var(--hand);padding:30px 24px;border-radius:6px;box-shadow:0 14px 34px #0006;animation:paper .9s cubic-bezier(.2,1.2,.4,1)}
+#paper{background:repeating-linear-gradient(transparent 0 2.02rem,#8fb3d255 2.02rem 2.08rem),#fdf9ee;color:#1c2a52;font:400 1.18rem/2.08rem var(--hand);padding:32px 24px 32px 30px;border-radius:3px;box-shadow:0 24px 44px #0008,inset 18px 0 0 -16px #d5636f;animation:paper .9s cubic-bezier(.2,1.2,.4,1)}
 @keyframes paper{from{transform:translateY(80px) scale(.7) rotate(-4deg);opacity:0}}
-#paper p{opacity:0;transform:translateY(10px);transition:1s;margin-bottom:16px}
+#paper p{opacity:0;transform:translateY(10px);transition:1s;margin-bottom:2.08rem}
 #paper p.on{opacity:1;transform:none}
 #paper p:last-child{margin-bottom:0;font-weight:700}
 
 /* Flip cards */
 #cards{--a:#1b2f52;--b:#33386a}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:14px}
-.card{height:220px;perspective:900px;padding:0;text-align:left}
+.card{height:230px;perspective:900px;padding:0;text-align:left}
 .card .inner{display:block;position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,1.5,.5,1);transform-style:preserve-3d}
 .card.flip .inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:14px;padding:16px;display:flex;flex-direction:column;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face{position:absolute;inset:0;border-radius:16px;padding:16px;display:flex;flex-direction:column;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 12px 24px #0004}
 .front{font:700 1.35rem/1.12 var(--display);justify-content:space-between}
+.front .art{--s:84px}
 .back{background:var(--rice);color:var(--ink);transform:rotateY(180deg);font-size:.98rem;line-height:1.42;justify-content:center}
 
-/* Photos */
+/* Mee photos */
 #photos{--a:#33386a;--b:#33386a}
 .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-figure{background:var(--rice);color:var(--ink);padding:10px 10px 14px;border-radius:4px}
+figure{background:#fff;color:var(--ink);padding:10px 10px 14px;border-radius:3px;box-shadow:0 14px 26px #0005}
 figure img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
 figcaption{font-family:var(--hand);margin-top:8px;text-align:center}
 
 /* Court */
 #court{--a:#33386a;--b:#463c6d}
-.case{background:var(--rice);color:var(--ink);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.case{background:var(--rice);color:var(--ink);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:14px;box-shadow:0 12px 24px #0003}
 .case b{display:block;font:700 1.2rem/1.2 var(--display);margin-bottom:4px}
 #verdict{background:var(--rice);color:var(--ink);border-radius:14px;padding:26px 20px;margin-top:10px;animation:jolt .5s .32s}
 #verdict p{margin-top:14px}
@@ -141,17 +152,17 @@ figcaption{font-family:var(--hand);margin-top:8px;text-align:center}
 @keyframes stamp{from{transform:rotate(18deg) scale(4);opacity:0}}
 @keyframes jolt{20%{transform:translate(-7px,5px)}45%{transform:translate(6px,-4px)}70%{transform:translate(-3px,2px)}}
 .outs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 12px}
-.out{background:#fff;border-radius:12px;padding:14px 8px;font-weight:600;box-shadow:inset 0 0 0 2px #1d1a2b22;transition:transform .2s}
+.out{background:#fff;border-radius:14px;padding:16px 8px;font-weight:600;box-shadow:0 6px 16px #0002;transition:transform .2s}
 .out:active{transform:scale(.93)}
-.out .art{display:block;margin:0 auto 6px}
+.out .art{--s:76px;display:block;margin:0 auto 8px}
 #later{text-decoration:underline;padding:12px;width:100%}
 
 /* Open when */
 #when{--a:#463c6d;--b:#573f70}
-details{background:var(--rice);color:var(--ink);border-radius:12px;margin-bottom:12px}
+details{background:var(--rice);color:var(--ink);border-radius:14px;margin-bottom:12px;box-shadow:0 8px 18px #0003}
 summary{padding:12px 16px;font-weight:600;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:12px;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary .art{--s:42px}
+summary .art{--s:46px}
 details p{padding:4px 18px 20px;font:400 1.13rem/1.65 var(--hand)}
 details[open] p{animation:bub .45s ease-out}
 #today{margin-top:32px;border:2px dashed var(--haldi);border-radius:14px;padding:20px}
@@ -159,43 +170,43 @@ details[open] p{animation:bub .45s ease-out}
 
 /* Muggu */
 #mugguSec{--a:#573f70;--b:#7a4468}
-#muggu{display:block;width:min(100%,480px);aspect-ratio:1;margin:0 auto;border-radius:14px;touch-action:none;cursor:crosshair;box-shadow:0 14px 34px #0005}
+#muggu{display:block;width:min(100%,480px);aspect-ratio:1;margin:0 auto;border-radius:14px;touch-action:none;cursor:crosshair;box-shadow:0 20px 40px #0006}
 .tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
 .sw{width:44px;height:44px;border-radius:50%;border:3px solid #0004;transition:transform .2s}
 .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--rice);transform:scale(1.12)}
 
 /* Lantern */
-#letgo{--a:#7a4468;--b:#93485c}
+#letgo{--a:#7a4468;--b:#93485c;--shade:linear-gradient(#7a4468,#140a08b8 22%,#140a0890 75%,#93485c);padding:130px 20px 190px;text-shadow:0 2px 10px #000b}
+#letgo .btn,#letgo .field{text-shadow:none}
 .field{width:100%;background:var(--rice);color:var(--ink);border:0;border-radius:12px;padding:14px 16px;margin-bottom:14px}
-.lantern{position:fixed;left:50%;bottom:-180px;width:128px;min-height:150px;margin-left:-64px;padding:18px 12px;background:linear-gradient(#f7a53b,#ffe08a);color:#4b2208;border-radius:44px 44px 18px 18px;display:grid;place-items:center;text-align:center;font:400 .95rem/1.3 var(--hand);overflow:hidden;overflow-wrap:anywhere;box-shadow:0 0 54px #ffb84d;z-index:41;pointer-events:none;animation:rise 7s ease-in forwards}
-@keyframes rise{50%{margin-left:-36px}to{transform:translateY(-135vh) scale(.35);margin-left:-86px;opacity:0}}
+.lantern{position:fixed;left:50%;bottom:-200px;width:132px;height:170px;margin-left:-66px;padding:18px 16px 30px;background:radial-gradient(ellipse at 50% 96%,#fffbd8,#ffc55c 34%,#f08a2c 70%,#b9521a);color:#4b2208;border-radius:46% 46% 24% 24%/36% 36% 10% 10%;display:grid;place-items:center;text-align:center;font:700 .95rem/1.3 var(--hand);overflow:hidden;overflow-wrap:anywhere;box-shadow:0 0 70px 12px #ff9d3a99;z-index:41;pointer-events:none;animation:rise 8s ease-in forwards}
+@keyframes rise{25%{rotate:3deg}50%{margin-left:-34px;rotate:-3deg}75%{rotate:2deg}to{transform:translateY(-140vh) scale(.28);margin-left:-92px;opacity:0}}
 
 /* Coupons */
 #coupons{--a:#93485c;--b:#a04a4b}
-.ticket{background:var(--rice);color:var(--ink);border-radius:12px;margin-bottom:14px;display:flex;align-items:center;gap:12px;padding:14px}
+.ticket{background:var(--rice);color:var(--ink);border-radius:12px;margin-bottom:14px;display:flex;align-items:center;gap:12px;padding:14px;box-shadow:0 10px 20px #0003}
 .ticket div{flex:1;border-right:2px dashed #1d1a2b55;padding-right:10px}
 .ticket b{display:block;font:700 1.15rem/1.2 var(--display)}
 .ticket button{color:var(--kumkum);font-weight:600;padding:12px 4px;min-height:48px}
-.ticket .art{--s:46px}
+.ticket .art{--s:52px}
+
+/* Thittu */
+#thittu{--a:#a04a4b;--b:#a04a4b}
+#thittuBox{min-height:130px;display:flex;flex-direction:column;gap:12px}
 
 /* Finale */
-#finale{background:linear-gradient(#a04a4b,#e98b55 40%,#ffd98f 66%,#ffeec4);padding-bottom:110px}
-.panel{background:var(--rice);color:var(--ink);border-radius:16px;padding:24px 20px}
+#finale{--a:#a04a4b;--b:#3a2320;--shade:linear-gradient(#a04a4b,#a04a4b00 32%,#0000 48%,#000000b8 78%);padding-bottom:110px}
+.panel{background:var(--rice);color:var(--ink);border-radius:16px;padding:24px 20px;box-shadow:0 20px 40px #0005}
 .panel .field{background:#fff;box-shadow:inset 0 0 0 2px #1d1a2b33}
-#end{color:var(--ink);text-align:center;margin-top:120px}
-#sun{position:relative;width:150px;height:150px;margin:0 auto 90px;transform:translateY(190px) scale(.6);opacity:0;transition:transform 2.6s cubic-bezier(.2,.8,.3,1),opacity 1.6s}
-#sun.up{transform:none;opacity:1}
-#sun::before{content:"";position:absolute;inset:-70px;border-radius:50%;background:repeating-conic-gradient(#fff3b0 0 9deg,transparent 9deg 20deg);-webkit-mask:radial-gradient(circle,#000 45%,transparent 70%);mask:radial-gradient(circle,#000 45%,transparent 70%);animation:spin 40s linear infinite}
-#sun::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c9,#ffc531 65%,#f79a2d);box-shadow:0 0 70px #ffd45e}
-#end h2{font-size:clamp(2.3rem,11vw,4rem);font-weight:800}
+#end{text-align:center;margin-top:380px;text-shadow:0 2px 14px #000}
+#end h2{font-size:clamp(2.4rem,12vw,4.2rem);font-weight:800}
 #end p{margin:10px auto 22px;max-width:26em}
-#end small{display:block;margin-top:60px;font-size:.8rem}
+#end small{display:block;margin-top:56px;font-size:.8rem}
 #end a{color:inherit}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  #rosette path{stroke-dashoffset:0}
 }
 </style>
 </head>
@@ -203,14 +214,14 @@ details[open] p{animation:bub .45s ease-out}
 
 <div id="gate">
   <div>
-    <p>Incoming call</p>
+    <small>Incoming call</small>
     <h1 data-me></h1>
   </div>
-  <div id="caller"><i data-art="1f4de"></i></div>
-  <p>College lo nuvvu call chesedanivi.<br>Ee sari nenu chestunna.</p>
+  <div id="caller"></div>
+  <p>College lo nuvvu call chesedhanivi.<br>Ee sari nenu chesthunna bro.</p>
   <div class="calls">
-    <button class="btn" id="cut">Cut</button>
-    <button class="btn" id="open">Lift chey</button>
+    <button id="cut"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></i>Cut chey</button>
+    <button id="open"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></i>Lift chey</button>
   </div>
 </div>
 
@@ -220,18 +231,17 @@ details[open] p{animation:bub .45s ease-out}
 <div id="toast" role="status"></div>
 
 <section id="hero">
-  <svg id="rosette" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
-  <div class="shoot"></div>
-  <button id="moon" aria-label="Moon"></button>
+  <div class="bg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fireworks_on_New_Year%27s_Eve_in_a_small_Swabian_village_(1),_brightened.jpg?width=1280" alt="" onerror="this.remove()"></div>
+  <button id="moon" aria-label="Moon"><i data-art="1f315"></i></button>
   <div class="wrap">
     <p class="te" lang="te">నూతన సంవత్సర శుభాకాంక్షలు</p>
-    <h1 id="headline">2027 vasthondi, <span data-her></span></h1>
+    <h1 id="headline">2027 osthundi bro</h1>
     <div id="clock">
       <div><b id="hh">00</b><span>gantalu</span></div>
       <div><b id="mm">00</b><span>nimishalu</span></div>
       <div><b id="ss">00</b><span>seconds</span></div>
     </div>
-    <p id="arrived" hidden>Kotha year. First wish naade avvali anukunna.</p>
+    <p id="arrived" hidden>Kotha year ochesindi. First wish naadhe undali anukunna.</p>
     <button class="btn" id="boom">Fireworks kaalchu</button>
   </div>
 </section>
@@ -239,30 +249,14 @@ details[open] p{animation:bub .45s ease-out}
 <section id="call">
   <div class="wrap">
     <h2 class="rv">Aa night phone calls</h2>
-    <p class="sub rv">Exam mundu rathri. Rendu illu, okate phone call.</p>
-    <svg class="rv" viewBox="0 0 360 200" aria-hidden="true">
-      <g fill="#fff"><circle cx="150" cy="20" r="1.5"/><circle cx="185" cy="44" r="1"/><circle cx="212" cy="16" r="1.5"/><circle cx="50" cy="18" r="1"/><circle cx="310" cy="22" r="1.5"/></g>
-      <path d="M0 40H130V200H0zM230 40H360V200H230z" fill="#07101d"/>
-      <g fill="#1c2f4d"><rect x="24" y="168" width="34" height="32"/><rect x="72" y="168" width="34" height="32"/><rect x="254" y="168" width="34" height="32"/><rect x="302" y="168" width="34" height="32"/></g>
-      <rect x="24" y="62" width="82" height="92" rx="5" fill="#f5b82e"/>
-      <path d="M42 154V112a23 23 0 0 1 46 0v42z" fill="#1d1a2b"/>
-      <circle cx="65" cy="113" r="15" fill="#c98d64"/>
-      <path d="M38 154q27-30 54 0z" fill="#b8263f"/>
-      <rect x="78" y="105" width="6" height="18" rx="2" fill="#fbf6ea"/>
-      <rect x="24" y="62" width="82" height="92" rx="5" fill="none" stroke="#fbf6ea" stroke-width="3"/>
-      <rect x="254" y="62" width="82" height="92" rx="5" fill="#8fd0e8"/>
-      <circle cx="295" cy="113" r="15" fill="#b87a52"/>
-      <path d="M279 110a16 17 0 0 1 32 0q-16-10-32 0z" fill="#1d1a2b"/>
-      <path d="M268 154q27-30 54 0z" fill="#1f7a5c"/>
-      <rect x="276" y="105" width="6" height="18" rx="2" fill="#fbf6ea"/>
-      <rect x="254" y="62" width="82" height="92" rx="5" fill="none" stroke="#fbf6ea" stroke-width="3"/>
-      <path d="M106 100C150 150 210 150 254 100" fill="none" stroke="#fbf6ea" stroke-width="2" stroke-dasharray="4 5"/>
-      <g class="pulse" fill="#f5b82e">
-        <circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M106 100C150 150 210 150 254 100"/></circle>
-        <circle r="3.5"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M106 100C150 150 210 150 254 100"/></circle>
-      </g>
-    </svg>
-    <div id="chat"></div>
+    <p class="sub rv">Exam mundu rathri. Nuvvu teacher, nenu nidra mokham student.</p>
+    <div class="phone rv">
+      <div class="bar"><span>11:48 PM</span><span>87%</span></div>
+      <h3>Bro</h3>
+      <span id="timer">00:00</span>
+      <div id="wave" aria-hidden="true"></div>
+      <div id="chat"></div>
+    </div>
     <div class="center"><button class="btn line" id="replay">Malli play chey</button></div>
   </div>
 </section>
@@ -270,8 +264,8 @@ details[open] p{animation:bub .45s ease-out}
 <section id="letter">
   <div class="wrap">
     <i data-art="1f4e8" data-size="big"></i>
-    <h2 class="rv">Neeku oka letter</h2>
-    <p class="sub rv">Forward message kaadu. Nee kosam rasindi.</p>
+    <h2 class="rv">Neeku oka letter bro</h2>
+    <p class="sub rv">Forward message em kadhu. Nee kosame raasina.</p>
     <button id="envelope"><i>2027</i><span>Tap chesi open chey</span></button>
     <div id="paper" hidden></div>
   </div>
@@ -280,8 +274,8 @@ details[open] p{animation:bub .45s ease-out}
 <section id="cards">
   <div class="wrap">
     <i data-art="1f31f" data-size="big"></i>
-    <h2 class="rv">Nuvvu enduku special ante</h2>
-    <p class="sub rv">Okko card tap chey.</p>
+    <h2 class="rv">Nuvvu endhuku special ante</h2>
+    <p class="sub rv">Okko card tap chey bro.</p>
     <div class="cards" id="cardList"></div>
   </div>
 </section>
@@ -296,28 +290,28 @@ details[open] p{animation:bub .45s ease-out}
 <section id="court">
   <div class="wrap">
     <i data-art="2696" data-size="big"></i>
-    <h2 class="rv">Best Friend Court</h2>
-    <p class="sub rv">Nee meeda konni complaints vachayi. Complaint chesindi nene. Judge kuda nene.</p>
+    <h2 class="rv">Bro Court</h2>
+    <p class="sub rv">Nee meedha konni complaints ochinay. Complaint ichindhi nene. Judge kuda nene.</p>
     <div id="caseList"></div>
     <div class="center"><button class="btn" id="judge">Theerpu cheppandi</button></div>
     <div id="verdict" hidden>
-      <span class="stamp">CASE KOTTESAAM</span>
+      <span class="stamp">CASE KOTTESINAM</span>
       <div id="verdictText"></div>
       <div class="outs" id="outList"></div>
-      <button id="later">Ippudu kaadu</button>
+      <button id="later">Ippudu kadhu bro</button>
     </div>
   </div>
 </section>
 
 <section id="when">
   <div class="wrap">
-    <h2 class="rv">Ila anipinchinappudu open chey</h2>
-    <p class="sub rv">Anni ippude chadavaku. Avasaram unnappudu malli raa.</p>
+    <h2 class="rv">Itla anipinchinappudu open chey</h2>
+    <p class="sub rv">Anni ippude chadhavaku bro. Avasaram unnappudu malli ra.</p>
     <div id="whenList"></div>
     <div id="today" class="rv">
       <h3>Ee roju chitti</h3>
       <p id="daily"></p>
-      <small>Repu vasthe kothadi untundi.</small>
+      <small>Repu osthe kothadhi untadhi.</small>
     </div>
   </div>
 </section>
@@ -326,7 +320,7 @@ details[open] p{animation:bub .45s ease-out}
   <div class="wrap">
     <i data-art="1f33c" data-size="big"></i>
     <h2 class="rv">Nee 2027 muggu vey</h2>
-    <p class="sub rv">Velitho oka geetha geey. Migatha muggu adhe vesukuntundi.</p>
+    <p class="sub rv">Velitho oka geetha geey bro. Migatha muggu adhe veskuntadhi.</p>
     <canvas id="muggu" width="900" height="900" aria-label="Muggu drawing area"></canvas>
     <div class="tools" id="swatches"></div>
     <div class="tools">
@@ -339,70 +333,52 @@ details[open] p{animation:bub .45s ease-out}
 </section>
 
 <section id="letgo">
+  <div class="bg"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Yi_peng_sky_lantern_festival_San_Sai_Thailand.jpg?width=960" alt="" onerror="this.remove()"></div>
   <div class="wrap">
-    <i data-art="1f3ee" data-size="big"></i>
-    <h2 class="rv">2026 lone vadileyyi</h2>
-    <p class="sub rv">Ninnu baadha pettina okka vishayam type chey, lantern lo egaraveddam. Idi ekkada save avvadu, naaku kuda kanipinchadu.</p>
-    <input class="field" id="heavy" maxlength="80" placeholder="Edaina parledu" aria-label="Vadileyyalsina vishayam">
-    <button class="btn" id="release">Lantern vadulu</button>
+    <h2 class="rv">2026 lone vadhiley bro</h2>
+    <p class="sub rv">Ninnu baadha pettina okka vishayam type chey, lantern lo pampeddham. Idhi ekkada save avvadhu, naaku kuda kanipinchadhu.</p>
+    <input class="field" id="heavy" maxlength="80" placeholder="Edhaina parledhu" aria-label="Vadhileyyalsina vishayam">
+    <button class="btn" id="release">Lantern vadhulu</button>
   </div>
 </section>
 
 <section id="coupons">
   <div class="wrap">
     <h2 class="rv">Naa nunchi 2027 coupons</h2>
-    <p class="sub rv">Expiry ledu. Eppudu kavalante appudu vaadu.</p>
+    <p class="sub rv">Expiry ledhu bro. Eppudu kavalante appudu vaadu.</p>
     <div id="couponList"></div>
   </div>
 </section>
-  
-<section id="thittu" style="--a:#a04a4b;--b:#a04a4b">
+
+<section id="thittu">
   <div class="wrap">
     <i data-art="1f621" data-size="big"></i>
     <h2 class="rv">Nannu thittu, free</h2>
-    <p class="sub rv">Kopam vachina, bore kottina, ee button neede. New Year offer.</p>
-    <div id="thittuBox" style="min-height:130px;display:flex;flex-direction:column;gap:12px"></div>
+    <p class="sub rv">Kopam ochina, bore kottina, ee button needhe. New Year offer.</p>
+    <div id="thittuBox"></div>
     <button class="btn" id="thittuBtn">Thittu</button>
   </div>
-  <script>
-  (() => {
-    // Tanu nijamga vaade thittulu ikkada pettu
-    const THITTULU = ["Orey dunnapotha!", "Gaadidha!", "Kothi mokham!", "Buddhi unda neeku?", "Sannasi!", "Nee mokham, po!"];
-    const REPLIES = ["Ledu, inka cheppu.", "Idi vinnanu. Kothadi undaa?", "Sare madam, tappu naade.", "Thank you, day complete ayyindi."];
-    const box = document.getElementById("thittuBox");
-    let n = 0;
-    const bubble = (who, text) => {
-      const b = document.createElement("div");
-      b.className = "bub " + who;
-      b.textContent = text;
-      box.append(b);
-    };
-    document.getElementById("thittuBtn").onclick = () => {
-      const i = n++;
-      box.replaceChildren();
-      bubble("her", THITTULU[i % THITTULU.length]);
-      setTimeout(() => {
-        if (n === i + 1) bubble("me", REPLIES[i % REPLIES.length]);
-      }, 700);
-    };
-  })();
-  </script>
 </section>
-  
+
 <section id="finale">
+  <div class="bg"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_at_TaniJubbar_Lake.jpg?width=960" alt="" onerror="this.remove()"></div>
   <div class="wrap">
     <div class="panel rv">
-      <h2>2027 lo neeku em kavali?</h2>
-      <p class="sub">Chinnadaina, peddadaina raayi. Naaku pampisthe gurthu pettukunta.</p>
+      <h2>2027 lo neeku em kavali bro?</h2>
+      <p class="sub">Chinnadhaina, peddhadhaina raayi. Naaku pampisthe gurthu pettukunta.</p>
       <textarea class="field" id="wish" rows="4" aria-label="Nee 2027 wish"></textarea>
       <button class="btn" id="sendWish">WhatsApp lo pampu</button>
     </div>
     <div id="end">
-      <div id="sun"></div>
-      <h2>Happy New Year, <span data-her></span></h2>
-      <p>Ee page ekkadiki podu. Nenu kuda.</p>
-      <button class="btn line" id="again">Inkosari fireworks</button>
-      <small>Clipart: <a href="https://googlefonts.github.io/noto-emoji-files/">Noto Animated Emoji</a> by Google and <a href="https://github.com/jdecked/twemoji">Twemoji</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+      <h2>Happy New Year bro</h2>
+      <p>Ee page ekkadiki podhu. Nenu kuda.</p>
+      <button class="btn" id="again" style="text-shadow:none">Inkosari fireworks</button>
+      <small>
+        Photos: <a href="https://commons.wikimedia.org/wiki/File:Fireworks_on_New_Year%27s_Eve_in_a_small_Swabian_village_(1),_brightened.jpg">fireworks, Andreas Weith (CC BY-SA)</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Yi_peng_sky_lantern_festival_San_Sai_Thailand.jpg">lanterns, Takeaway (CC BY-SA)</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Sunrise_at_TaniJubbar_Lake.jpg">sunrise, Eatcha (CC BY 4.0)</a>, via Wikimedia Commons.
+        3D clipart: <a href="https://github.com/microsoft/fluentui-emoji">Microsoft Fluent Emoji (MIT)</a>. Backup clipart: <a href="https://github.com/jdecked/twemoji">Twemoji (CC BY 4.0)</a>
+      </small>
     </div>
   </div>
 </section>
@@ -410,11 +386,9 @@ details[open] p{animation:bub .45s ease-out}
 <script>
 /* ========= IKKADA MARCHU ========= */
 const CONFIG = {
-  herName: "Ravalika",          // tana nickname
-  myName: "GK",  // nee peru
-  whatsapp: "",               // optional: "91XXXXXXXXXX". Khaali ga unte tane contact select chestundi
+  myName: "GK",
+  whatsapp: "",   // optional: "91XXXXXXXXXX". Khaali ga unte tane contact select chesthadhi
 
-  // Night call dialogues. Mee real matalu gurthunte marchu
   call: [
     ["her", "Ee topic important. pandakunda vinu."],
     ["me", "Artham kaledu. Malli cheppu."],
@@ -423,83 +397,88 @@ const CONFIG = {
   ],
 
   letter: [
-    "Hey {her},",
-    "College lo night phone calls gurthunnaya? Nuvvu nerchukunnadi antha, call chesi naaku explain chesedanivi.",
-    "Nee exams neeku unna, naa kosam time teesukunnav. Nenu exams clear chesanante, daaniki pedda reason nuvve. Appudu sarigga thanks cheppano ledo gurthuledu. So ippudu cheptunna: thank you, nijamga.",
-    "Ippatiki naa mind lo em vachina, filter lekunda cheppagalige okke okka person nuvvu.",
-    "Madhyalo manam chala rojulu matladukoledu. Kani malli matladadam start chesam, and I'm really glad we did.",
-    "Nuvvu manushulni nammuthav. Adi nee weakness kaadu. Kani 2027 lo aa nammakaniki value ichhe vaalle nee pakkana undali. Evaraina baadha pedithe naa daggariki raa. 'Nenu appude cheppa' ani ananu. Just vintanu.",
-    "2027 lo neeku manchi navvulu, manchi nidra, manchi manushulu dorakali. Naaku nuvvu dorikinattu.",
-    "Happy New Year.",
+    "Hey bro,",
+    "College lo night phone calls gurthunnaya? Nuvvu nerchukunnadhi antha, call chesi mari naaku cheppedhanivi. 'Pandakunda vinu' ani thidukunta.",
+    "Nee exams neeku unna, naa kosam time theeskunnav. Nenu exams clear chesina ante, dhaaniki pedda reason nuvve. Appudu sarigga thanks cheppina ledho gurthuledhu.",
+    "Eppudu 'bro' ane pilustha. Kani ee okkasari matram peru tho cheptha: thank you, Ravalika.",
+    "Sare, malli bro. Ippatiki naa mind lo em ochina, filter lekunda cheppagalige okke okka person nuvvu.",
+    "Madhyalo manam chala rojulu matladukoledhu. Kani malli matladadam start chesinam, and I'm really glad we did.",
+    "Nuvvu manushulni thondarga nammuthav. Adhi nee weakness kadhu. Kani 2027 lo aa nammakaniki value ichhe vaalle nee pakkana undali. Evaraina baadha pedithe na deggarki ra. 'Nenu appude cheppina' ani ananu. Just vinta.",
+    "2027 lo neeku full navvulu, manchi nidra, manchi manushulu dhorkali. Naaku nuvvu dhorkinattu.",
+    "Happy New Year bro.",
     "- {me}"
   ],
 
   // [clipart code, title, text]
   cards: [
-    ["1f4de", "Night phone classes", "Nuvvu nerchukunnadi naaku kuda nerpinchav. Naa best teacher nuvve."],
-    ["1f393", "Naa exams, nee effort", "Marks memo meeda naa peru undi. Kani sagam credit needi."],
-    ["1f4ac", "Filter avasaram ledu", "Neetho matladetappudu 'idi cheppala vadda' ani aalochinchanu."],
-    ["1f3eb", "Class nunchi ikkadi varaku", "Classmate ga parichayam. Best friend ga migilipoyav."],
+    ["1f4de", "Night phone classes", "Nuvvu nerchukunnadhi naaku kuda nerpinav. Naa best teacher nuvve bro."],
+    ["1f393", "Naa exams, nee effort", "Marks memo meedha naa peru undhi. Kani sagam credit needhe."],
+    ["1f4ac", "Filter avasaram ledhu", "Neetho matladetappudu 'idhi cheppala vadha' ani okkasari kuda aalochinchanu."],
+    ["1f392", "Class nunchi ikkadi varaku", "Classmate ga start ayyi, direct best friend post ki promotion."],
     ["1f44b", "Malli hi", "Antha gap tarvatha kuda malli matladukunnam. Andariki adhi kudaradu."],
-    ["1f91d", "Nammakam", "Nee manasulo unnavi naatho share chestav. Daani value naaku telusu."],
-    ["1f4aa", "Godava aina sare", "Manam godava paddam. Aina ikkade unnam. Adi strong friendship."],
-    ["1f60a", "Nuvvu nuvve", "Naa daggara strong ga natinchakkarledu. Ela unte ala raa."]
+    ["1f91d", "Nammakam", "Nee manasulo unnavi naatho cheptav. Dhaani value naaku telsu."],
+    ["1f4aa", "Godava aina sare", "Manam godava paddam. Aina ikkade unnam. Adhi bro friendship."],
+    ["1f60a", "Nuvvu nuvve", "Naa deggara strong ga natinchalsina pani ledhu. Etla unte atla ra."]
   ],
 
   // Example: ["photo1.jpg", "Caption"]. Photos ni index.html pakkane upload chey
   photos: [],
 
   cases: [
-    ["1f6b6", "'Bayataki veldham' ante raavu", "Evarevarithono velthav. Naatho matram 'next time'. Chala next times ayyayi, pandhi."],
+    ["1f6f5", "'Bayataki veldham' ante raavu", "Evarevarithono velthav. Naatho matram 'next time'. Chala next times ayyayi, pandhi."],
     ["1f648", "Naa warnings vinavu", "Nenu 'jaagratha' anta. Nuvvu 'em kadh le' antav. Tarvatha nuvve baadha padkunta na deggarki osthav inka kalisi navvukuntam."],
     ["1f624", "Nannu thittadam", "Telugu lo unna thittulanni nanne thidthav. Kani nuvvu thittakapothe, emaindo ani naake tension."]
   ],
   verdict: [
-    "Nee choices neeve. Evarinaina nammadam nee tappu kaadu. Aa nammakanni paadu chesthe, adi vaalla tappu.",
-    "Edupu vasthe eppudaina raa. 'Nenu appude cheppa' ane dialogue ni ee court ban chesindi.",
+    "Nee choices neeve bro. Evarinaina nammadam nee thappu kadhu. Aa nammakanni paadu chesthe, adhi vaalla thappu.",
+    "Edupu osthe eppudaina ra. 'Nenu appude cheppina' ane dialogue ni ee court ban chesindhi.",
     "Shiksha okkate: 2027 lo naatho okkasari bayataki raavali. Place nuvve choose chey."
   ],
   outings: [
     ["2615", "Chai"],
     ["1f35b", "Biryani"],
     ["1f3ac", "Movie"],
-    ["1f333", "Just walking"]
+    ["1f6f5", "Just oka ride"]
   ],
 
   when: [
-    ["1f622", "Sad ga unnappudu", "Ventane okay avvalsina avasaram ledu. Edupu vasthe edvu. Tarvatha neellu thaagi naaku 'hi' ani pampu. Migathadi nenu chuskunta."],
-    ["1f917", "Ontariga anipinchinappudu", "Ee page motham nee okkadaani kosame chesanu. Nee gurinchi aalochinche vaallu unnaru. Nenu okadini, already confirmed."],
-    ["1f914", "Kothaga evarinaina nammalanipinchinappudu", "Moodu questions: vaallatho unnappudu nuvvu nuvvu la untunnava? Nuvvu 'no' ante respect chestara? Kalisaka happy ga untava, leda alasipothava? Answer neeke telusthundi."],
-    ["1f92f", "Overthinking start ainappudu", "Nee mind cheppe prathi maata nijam kaadu. Naaku voice note pettu, entha length aina parledu."],
-    ["1f634", "Nidra pattanappudu", "Ee roju nuvvu cheyagaliginantha chesav. Migathadi repu chuskundam. Ippudu phone pakkana pettu."],
-    ["1f973", "Happy ga unnappudu", "Idi naaku first cheppali! Call, text, voice note, edaina okay."],
-    ["1f621", "Naa meeda kopam vachinappudu", "Thittu, parledu. Kani silent ga undaku. Aa silence manam already try chesam, assalu baaledu."]
+    ["1f622", "Sad ga unnappudu", "Ventane set avvalsina pani ledhu bro. Edupu osthe edvu. Tarvatha neellu thaagi naaku 'hi' ani pampu. Migathadhi nenu chuskunta."],
+    ["1f917", "Ontariga anipinchinappudu", "Ee page motham nee okkadhani kosame chesina. Nee gurinchi aalochinche vaallu unnaru. Nenu okadini, already confirmed."],
+    ["1f914", "Kothaga evarinaina nammalanipinchinappudu", "Moodu questions bro: vaallatho unnappudu nuvvu nuvvu la untunnava? Nuvvu 'no' ante respect chesthara? Kalisinaka happy ga untava, ledha alasipothava? Answer neeke telusthadhi."],
+    ["1f92f", "Overthinking start ainappudu", "Nee mind cheppe prathi maata nijam kadhu. Naaku voice note pettu, entha length aina parledhu."],
+    ["1f634", "Nidra pattanappudu", "Ee roju nuvvu cheyagaliginantha chesinav. Migathadhi repu chuskundham. Phone pakkana petti pandu bro."],
+    ["1f973", "Happy ga unnappudu", "Idhi naaku first cheppali! Call, text, voice note, edhaina okay."],
+    ["1f621", "Naa meedha kopam ochinappudu", "Thittu, em kadh. Kani silent ga undaku. Aa silence manam already try chesinam, assalu baaledhu."]
   ],
 
   daily: [
-    "Ee roju neellu thaagava? First adi.",
-    "Chinna win kuda win ye. Okati cheppu naaku.",
-    "Rest teeskodam laziness kaadu.",
-    "Evarito compare cheskoku. Nee pace neede.",
+    "Ee roju neellu thaaginava? First adhi.",
+    "Chinna win kuda win ye bro. Okati cheppu naaku.",
+    "Rest theeskovadam laziness kadhu.",
+    "Evarithono compare cheskoku. Nee pace needhe.",
     "Neeku ishtamaina paata okati full volume lo vinu.",
     "'No' ani cheppadam kuda full answer ye.",
-    "Bayataki velli konchem nadu. Padi nimishalu chalu.",
-    "Tinnava? Tinnaka migathadi aalochiddam.",
-    "Meme kavala? Adugu, stock undi.",
-    "Kastam ga unte cheppu. Cheppalani lekapothe just 'hi' pampu."
+    "Bayataki velli konchem nadu. Padhi nimishalu chalu.",
+    "Thinnava? Thinnaka migathadhi aalochiddham.",
+    "Meme kavala? Adugu, stock undhi.",
+    "Kashtam ga unte cheppu bro. Cheppalani lekapothe just 'hi' pampu."
   ],
 
   coupons: [
-    ["1f4de", "Reverse night call", "Appudu nuvvu call chesi naaku help chesav. Ee sari naa turn."],
-    ["1f3a4", "Unlimited rant", "Nuvvu cheppu, nenu vinta. Time limit ledu."],
-    ["1f442", "Advice lekunda vinadam", "Suggestions ivvanu. Just vintanu."],
-    ["1f35b", "Food treat", "Em tinalo nuvve decide chey. Bill naadi."],
+    ["1f4de", "Reverse night call", "Appudu nuvvu call chesi naaku help chesinav. Ee sari naa turn."],
+    ["1f3a4", "Unlimited rant", "Nuvvu cheppu, nenu vinta. Time limit ledhu."],
+    ["1f442", "Advice lekunda vinadam", "Suggestions ivvanu. Just vinta."],
+    ["1f35b", "Food treat", "Em thinalo nuvve decide chey. Bill naadhi."],
     ["1f3c6", "Nuvve correct", "Oka argument lo automatic ga nuvvu gelichinatte."]
   ],
 
+  // Tanu nijamga vaade thittulu ikkada pettu
+  thittulu: ["Orey dunnapotha!", "Gaadidha!", "Kothi mokham!", "Buddhi unda neeku?", "Sannasi!", "Nee mokham, po!"],
+  replies: ["Anthena? Inka cheppu.", "Idhi vinna. Kothadhi undha?", "Sare bro, thappu naadhe.", "Hammaya, ippudu day complete ayyindi."],
+
   moon: [
-    "Moon ni tap chesava? Anni notice chestav nuvvu.",
-    "Inkosari tap chesav. Curious ye.",
+    "Moon ni tap chesinava? Anni notice chesthav bro.",
+    "Inkosari tap chesinav. Pani em ledha?",
     "Sare, secret: ee page chesetappudu nuvvu navvali anukunna."
   ]
 };
@@ -508,7 +487,6 @@ const CONFIG = {
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const fill = t => t.replaceAll("{her}", CONFIG.herName).replaceAll("{me}", CONFIG.myName);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function el(tag, cls, text){
@@ -528,12 +506,15 @@ function sendWA(text){
   window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
 }
 
-/* Clipart: animated Noto, adi lekapothe Twemoji, adi kuda lekapothe phone emoji */
+/* 3D clipart, adhi load avvakapothe backup */
 function art(code, size = "", lazy = true){
   const cls = ("art " + size).trim();
-  const still = `https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/${code}.svg`;
-  const moving = `https://fonts.gstatic.com/s/e/notoemoji/latest/${code}/512.webp`;
-  const list = calm ? [still] : [moving, still];
+  const fluent = "https://cdn.jsdelivr.net/gh/shuding/fluentui-emoji-unicode/assets/";
+  const list = [
+    `${fluent}${code}_3d.png`,
+    `${fluent}${code}-fe0f_3d.png`,
+    `https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/${code}.svg`
+  ];
   const img = el("img", cls);
   let i = 0;
   img.alt = "";
@@ -545,13 +526,13 @@ function art(code, size = "", lazy = true){
   img.src = list[0];
   return img;
 }
-$$("[data-art]").forEach(n => n.replaceWith(art(n.dataset.art, n.dataset.size, !n.closest("#gate"))));
-$$("[data-her]").forEach(n => n.textContent = CONFIG.herName);
+$$("[data-art]").forEach(n => n.replaceWith(art(n.dataset.art, n.dataset.size, !n.closest("#hero"))));
 $$("[data-me]").forEach(n => n.textContent = CONFIG.myName);
+$("#caller").textContent = CONFIG.myName.slice(0, 2);
 
-/* Fireworks, sparks, confetti */
+/* Fireworks */
 const fx = $("#fx"), c = fx.getContext("2d");
-const COLORS = ["#f5b82e", "#ff5c77", "#3fc598", "#f49abb", "#8fd0e8", "#fff1c9"];
+const COLORS = ["#ffb52e", "#ff4d6d", "#4be3a4", "#ff8fc0", "#6cc7ff", "#c79bff"];
 let W, H, parts = [], rockets = [], running = false, last = 0;
 function resize(){
   const d = Math.min(devicePixelRatio || 1, 2);
@@ -568,18 +549,22 @@ function wake(){
   last = performance.now();
   requestAnimationFrame(frame);
 }
-function burst(x, y, n = calm ? 18 : 70, power = 1){
-  const color = pick(COLORS), second = pick(COLORS), ringShape = Math.random() < .3;
+function burst(x, y, n = calm ? 18 : 90, power = 1){
+  const kind = pick(["ball", "ball", "ring", "willow"]);
+  const color = kind === "willow" ? "#ffcf6b" : pick(COLORS), second = pick(COLORS);
+  if (power === 1) parts.push({flash: true, x, y, life: 1, fade: .1, color});
   for (let i = 0; i < n; i++){
-    const a = Math.PI * 2 * i / n;
-    const v = (ringShape ? 4 : 1 + Math.random() * 4.4) * power;
-    parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: .045, life: 1,
-      fade: .011 + Math.random() * .012, color: i % 3 ? color : second});
+    const a = Math.PI * 2 * i / n + Math.random() * .05;
+    const v = (kind === "ring" ? 6 : Math.sqrt(Math.random()) * (kind === "willow" ? 6 : 8)) * power;
+    parts.push({x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+      g: kind === "willow" ? .055 : .04, drag: .966, life: 1,
+      fade: kind === "willow" ? .007 + Math.random() * .004 : .011 + Math.random() * .012,
+      color: i % 4 ? color : (kind === "willow" ? color : second)});
   }
   wake();
 }
 function rocket(){
-  rockets.push({x: W * (.12 + Math.random() * .76), y: H, v: H / 55, ty: H * (.1 + Math.random() * .38)});
+  rockets.push({x: W * (.12 + Math.random() * .76), y: H, v: H / 52, ty: H * (.1 + Math.random() * .38)});
   wake();
 }
 function skyText(text){
@@ -592,36 +577,47 @@ function skyText(text){
   for (let y = 0; y < 100; y += 4) for (let x = 0; x < 260; x += 4){
     if (data[(y * 260 + x) * 4 + 3] < 128) continue;
     parts.push({text: true, age: 0, life: 1, x: W / 2, y: H * .35, x0: W / 2, y0: H * .35,
-      tx: W / 2 + (x - 130) * scale, ty: H * .35 + (y - 50) * scale, color: pick(COLORS)});
+      tx: W / 2 + (x - 130) * scale, ty: H * .35 + (y - 50) * scale, color: pick(["#ffcf6b", "#ffe7ad", "#ffb52e"])});
   }
   wake();
 }
 function confetti(){
   for (let i = 0; i < (calm ? 20 : 110); i++){
     parts.push({conf: true, x: W / 2, y: H * .55, vx: (Math.random() - .5) * 13, vy: -4 - Math.random() * 11,
-      g: .24, life: 1, fade: .006 + Math.random() * .005, rot: Math.random() * 6, color: pick(COLORS)});
+      g: .24, drag: .988, life: 1, fade: .006 + Math.random() * .005, rot: Math.random() * 6, color: pick(COLORS)});
   }
   wake();
 }
+function dot(x, y, r){ c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
 function frame(t){
   const dt = Math.min((t - last) / 16.7, 3);
   last = t;
   c.globalCompositeOperation = "destination-out";
-  c.globalAlpha = .25;
+  c.globalAlpha = .17;
   c.fillStyle = "#000";
   c.fillRect(0, 0, W, H);
-  c.globalCompositeOperation = "source-over";
+  c.lineCap = "round";
 
   rockets = rockets.filter(r => {
     r.y -= r.v * dt;
-    c.globalAlpha = 1; c.fillStyle = "#fff1c9";
-    c.beginPath(); c.arc(r.x, r.y, 2.6, 0, 7); c.fill();
+    c.globalCompositeOperation = "lighter";
+    c.globalAlpha = 1; c.fillStyle = "#ffe2a0";
+    dot(r.x + (Math.random() - .5) * 2, r.y, 2);
     if (r.y > r.ty) return true;
     burst(r.x, r.y);
     return false;
   });
 
   for (const p of parts){
+    c.globalCompositeOperation = p.conf ? "source-over" : "lighter";
+    if (p.flash){
+      p.life -= p.fade * dt;
+      const glow = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, 110);
+      glow.addColorStop(0, "#fff"); glow.addColorStop(.25, p.color); glow.addColorStop(1, "transparent");
+      c.globalAlpha = Math.max(p.life, 0) * .3; c.fillStyle = glow;
+      dot(p.x, p.y, 110);
+      continue;
+    }
     if (p.text){
       p.age += dt / 60;
       if (p.age < .8){
@@ -632,30 +628,42 @@ function frame(t){
         p.y += (p.age - 3) * 4 * dt;
         p.life = 1 - (p.age - 3) / 1.2;
       }
-    } else {
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      p.vy += p.g * dt; p.vx *= .988;
-      p.life -= p.fade * dt;
+      c.globalAlpha = Math.max(p.life, 0) * (.55 + Math.random() * .45);
+      c.fillStyle = p.color;
+      dot(p.x, p.y, 1.9);
+      continue;
     }
+    p.px = p.x; p.py = p.y;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    p.vx *= Math.pow(p.drag, dt);
+    p.vy = p.vy * Math.pow(p.drag, dt) + p.g * dt;
+    p.life -= p.fade * dt;
     c.globalAlpha = Math.max(p.life, 0);
-    c.fillStyle = p.color;
     if (p.conf){
       p.rot += .15 * dt;
+      c.fillStyle = p.color;
       c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.fillRect(-5, -3, 10, 6); c.restore();
-    } else {
-      c.beginPath(); c.arc(p.x, p.y, 2.2, 0, 7); c.fill();
+    } else if (p.life > .35 || Math.random() < .55){
+      c.strokeStyle = p.life > .88 ? "#fff" : p.color;
+      c.lineWidth = 1 + p.life * 1.3;
+      c.beginPath(); c.moveTo(p.px, p.py); c.lineTo(p.x + .1, p.y); c.stroke();
     }
   }
   parts = parts.filter(p => p.life > 0 && p.y < H + 40);
   c.globalAlpha = 1;
   if (parts.length || rockets.length) requestAnimationFrame(frame);
-  else { running = false; c.clearRect(0, 0, W, H); }
+  else fadeOut();
+}
+function fadeOut(){
+  running = false;
+  c.globalCompositeOperation = "source-over";
+  c.clearRect(0, 0, W, H);
 }
 function show(ms){
   const end = Date.now() + (calm ? 1200 : ms);
   (function next(){
     rocket();
-    if (Date.now() < end) setTimeout(next, calm ? 700 : 300);
+    if (Date.now() < end) setTimeout(next, calm ? 700 : 260 + Math.random() * 260);
   })();
 }
 function grandShow(){
@@ -663,10 +671,10 @@ function grandShow(){
   show(12000);
   if (!calm) setTimeout(() => skyText("2027"), 7000);
 }
-$("#boom").onclick = () => show(2600);
-$("#again").onclick = () => { skyText("2027"); show(5000); confetti(); };
+$("#boom").onclick = () => show(3000);
+$("#again").onclick = () => { skyText("2027"); show(6000); confetti(); };
 document.addEventListener("click", e => {
-  if (!calm && e.clientX && e.target.id !== "muggu") burst(e.clientX, e.clientY, 12, .5);
+  if (!calm && e.clientX && e.target.id !== "muggu") burst(e.clientX, e.clientY, 12, .45);
 });
 
 /* Countdown, India time */
@@ -689,8 +697,8 @@ function tick(){
     $("#ten").hidden = true;
     $("#clock").hidden = true;
     $("#arrived").hidden = false;
-    $("#headline").textContent = "Happy New Year, " + CONFIG.herName;
-    if (opened){ grandShow(); toast("Happy New Year, " + CONFIG.herName + "!"); }
+    $("#headline").textContent = "Happy New Year bro";
+    if (opened){ grandShow(); toast("Happy New Year bro!"); }
     return;
   }
   const s = Math.ceil(left / 1000);
@@ -707,28 +715,43 @@ function tick(){
 tick();
 setInterval(tick, 200);
 
-/* Music: browser lo ne generate avuthundi */
-let ac = null, musicOn = false, musicTimer, note = 4;
+/* Music: browser lo ne generate aithadhi */
+let ac = null, out = null, musicOn = false, musicTimer, note = 4;
 const SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99, 880];
+function setupAudio(Audio){
+  ac = new Audio();
+  out = ac.createGain();
+  const echo = ac.createDelay(1), back = ac.createGain();
+  echo.delayTime.value = .34;
+  back.gain.value = .36;
+  out.connect(ac.destination);
+  out.connect(echo);
+  echo.connect(back);
+  back.connect(echo);
+  back.connect(ac.destination);
+}
 function pluck(){
   note = Math.max(0, Math.min(SCALE.length - 1, note + pick([-2, -1, -1, 1, 1, 2])));
-  if (Math.random() < .25) return;
-  const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime;
-  o.type = "triangle";
-  o.frequency.value = SCALE[note];
-  v.gain.setValueAtTime(.0001, t);
-  v.gain.exponentialRampToValueAtTime(.09, t + .02);
-  v.gain.exponentialRampToValueAtTime(.0001, t + 1.8);
-  o.connect(v); v.connect(ac.destination);
-  o.start(t); o.stop(t + 1.9);
+  if (Math.random() < .3) return;
+  const t = ac.currentTime;
+  [[1, .075], [2, .02]].forEach(([mult, level]) => {
+    const o = ac.createOscillator(), v = ac.createGain();
+    o.type = "sine";
+    o.frequency.value = SCALE[note] * mult;
+    v.gain.setValueAtTime(.0001, t);
+    v.gain.exponentialRampToValueAtTime(level, t + .015);
+    v.gain.exponentialRampToValueAtTime(.0001, t + 2);
+    o.connect(v); v.connect(out);
+    o.start(t); o.stop(t + 2.1);
+  });
 }
 function setMusic(on){
   clearInterval(musicTimer);
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (on && Audio){
-    ac = ac || new Audio();
+    if (!ac) setupAudio(Audio);
     ac.resume();
-    musicTimer = setInterval(pluck, 430);
+    musicTimer = setInterval(pluck, 460);
   }
   musicOn = on;
   $("#sound").textContent = on ? "Music off" : "Music on";
@@ -741,49 +764,38 @@ document.addEventListener("visibilitychange", () => {
 });
 
 /* Incoming call */
-$("#cut").onclick = () => toast("Appude cut aa? Okkasari lift chey.");
+$("#cut").onclick = () => toast("Appude cut aa? Lift chey bro.");
 $("#open").onclick = () => {
   if (opened) return;
   opened = true;
   $("#gate").classList.add("gone");
   document.body.classList.remove("locked");
   setMusic(true);
-  if (arrived) grandShow(); else show(1800);
+  if (arrived) grandShow(); else show(2400);
 };
-
-/* Hero: muggu, stars, lanterns */
-[[8, 90, 26, "#fbf6ea"], [8, 135, 40, "#f5b82e"], [16, 185, 30, "#f49abb"]].forEach(([n, len, w, color], ring) => {
-  for (let i = 0; i < n; i++){
-    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    p.setAttribute("d", `M0 0C${w} ${-len * .35} ${w} ${-len * .75} 0 ${-len}C${-w} ${-len * .75} ${-w} ${-len * .35} 0 0`);
-    p.setAttribute("transform", `rotate(${360 / n * i + (ring === 1 ? 22.5 : 0)})`);
-    p.setAttribute("stroke", color);
-    p.setAttribute("pathLength", "1");
-    p.style.animationDelay = ring * .7 + "s";
-    $("#rosette").append(p);
-  }
-});
-for (let i = 0; i < 46; i++){
-  const s = el("span", "star"), size = 1 + Math.random() * 2;
-  s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 90}%;width:${size}px;height:${size}px;animation-delay:${-Math.random() * 3}s`;
-  $("#hero").prepend(s);
-}
-for (let i = 0; i < 6; i++){
-  const l = el("span", "mini");
-  l.style.cssText = `left:${6 + i * 16}%;animation-duration:${15 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s`;
-  $("#hero").prepend(l);
-}
-if (calm) $(".pulse").remove();
 let moonTap = 0;
 $("#moon").onclick = () => toast(CONFIG.moon[moonTap++ % CONFIG.moon.length]);
 
-/* Night call chat */
-let chatTimers = [];
+/* Night call phone */
+for (let i = 0; i < 26; i++){
+  const b = el("i");
+  b.style.setProperty("--h", (.25 + Math.random() * .75).toFixed(2));
+  b.style.animationDuration = (.35 + Math.random() * .6).toFixed(2) + "s";
+  $("#wave").append(b);
+}
+let chatTimers = [], clockTimer;
 function playCall(){
   chatTimers.forEach(clearTimeout);
+  clearInterval(clockTimer);
   $("#chat").replaceChildren();
+  let sec = 0;
+  $("#timer").textContent = "00:00";
+  clockTimer = setInterval(() => {
+    sec++;
+    $("#timer").textContent = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+  }, 1000);
   chatTimers = CONFIG.call.map(([who, text], i) =>
-    setTimeout(() => $("#chat").append(el("div", "bub " + who, fill(text))), calm ? 0 : 400 + i * 1300));
+    setTimeout(() => $("#chat").append(el("div", "bub " + who, text)), calm ? 0 : 600 + i * 1500));
 }
 $("#replay").onclick = playCall;
 
@@ -796,7 +808,7 @@ $("#envelope").onclick = () => {
     env.hidden = true;
     $("#paper").hidden = false;
     CONFIG.letter.forEach((line, i) => {
-      const p = el("p", "", fill(line));
+      const p = el("p", "", line.replaceAll("{me}", CONFIG.myName));
       $("#paper").append(p);
       setTimeout(() => p.classList.add("on"), 500 + i * (calm ? 0 : 1400));
     });
@@ -842,8 +854,8 @@ CONFIG.outings.forEach(([code, name]) => {
   b.append(art(code), el("span", "", name));
   b.onclick = () => {
     confetti();
-    toast("Court order pass ayyindi!");
-    setTimeout(() => sendWA(`Court order prakaram, 2027 lo manam bayataki veldham: ${name}!`), 700);
+    toast("Court order pass ayyindi bro!");
+    setTimeout(() => sendWA(`Court order prakaram, 2027 lo manam bayataki veldham bro: ${name}!`), 700);
   };
   $("#outList").append(b);
 });
@@ -853,7 +865,7 @@ $("#judge").onclick = () => {
   $("#verdict").scrollIntoView({behavior: calm ? "auto" : "smooth", block: "center"});
   setTimeout(confetti, 400);
 };
-$("#later").onclick = () => toast("Parledu. Ee offer ki expiry ledu.");
+$("#later").onclick = () => toast("Em kadh le bro. Ee offer ki expiry ledhu.");
 
 /* Open when + daily note */
 CONFIG.when.forEach(([code, title, text]) => {
@@ -870,13 +882,21 @@ $("#daily").textContent = CONFIG.daily[dayNo % CONFIG.daily.length];
 const mg = $("#muggu"), g = mg.getContext("2d"), S = 900;
 const POWDER = ["#fbf6ea", "#f5b82e", "#ff5c77", "#3fc598", "#f49abb", "#8fd0e8"];
 let color = POWDER[0], strokes = [], current = null, magic = null;
-function base(){
-  g.fillStyle = "#5f291e";
-  g.fillRect(0, 0, S, S);
-  g.fillStyle = "#fbf6ea55";
+const ground = document.createElement("canvas");
+ground.width = ground.height = S;
+(() => {
+  const k = ground.getContext("2d");
+  k.fillStyle = "#5f291e";
+  k.fillRect(0, 0, S, S);
+  for (let i = 0; i < 16000; i++){
+    k.fillStyle = Math.random() < .5 ? "#00000022" : "#ffb98a16";
+    k.fillRect(Math.random() * S, Math.random() * S, 3, 3);
+  }
+  k.fillStyle = "#fbf6ea77";
   for (let x = 90; x < S; x += 90)
-    for (let y = 90; y < S; y += 90){ g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); }
-}
+    for (let y = 90; y < S; y += 90){ k.beginPath(); k.arc(x, y, 4, 0, 7); k.fill(); }
+})();
+function base(){ g.drawImage(ground, 0, 0); }
 function segment(a, b, col){
   g.strokeStyle = col; g.lineWidth = 9; g.lineCap = "round";
   for (let i = 0; i < 8; i++) for (const m of [1, -1]){
@@ -944,37 +964,45 @@ $("#undo").onclick = () => { stopMagic(); strokes.pop(); redraw(); };
 $("#clear").onclick = () => { stopMagic(); strokes = []; redraw(); };
 $("#save").onclick = () => mg.toBlob(blob => {
   const a = el("a"), url = URL.createObjectURL(blob);
-  a.href = url; a.download = "naa-2027-muggu.png";
+  a.href = url; a.download = "bro-2027-muggu.png";
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
-  toast("Muggu save ayindi. Naaku kuda pampu!");
+  toast("Muggu save ayyindi. Naaku kuda pampu bro!");
 });
 base();
 
 /* Lantern */
 $("#release").onclick = () => {
   const input = $("#heavy"), text = input.value.trim();
-  if (!text){ toast("Mundu okka maata type chey."); input.focus(); return; }
+  if (!text){ toast("Mundhu okka maata type chey bro."); input.focus(); return; }
   const l = el("div", "lantern", text);
   document.body.append(l);
   input.value = "";
   input.blur();
-  setTimeout(() => { l.remove(); toast("Vellipoyindi. Adi 2026 lone undipoyindi."); }, 7000);
+  setTimeout(() => { l.remove(); toast("Poyindhi bro. Adhi 2026 lone undipoyindhi."); }, 8000);
 };
 
-/* Coupons + wish */
+/* Coupons, thittu, wish */
 CONFIG.coupons.forEach(([code, title, text]) => {
   const t = el("div", "ticket rv"), d = el("div"), b = el("button", "", "Vaadu");
   d.append(el("b", "", title), el("span", "", text));
   b.setAttribute("aria-label", title + " coupon vaadu");
-  b.onclick = () => sendWA(`Naa "${title}" coupon ippudu vaadutunna!`);
+  b.onclick = () => sendWA(`Bro, naa "${title}" coupon ippudu vaaduthunna!`);
   t.append(art(code), d, b);
   $("#couponList").append(t);
 });
+let thittuCount = 0;
+$("#thittuBtn").onclick = () => {
+  const i = thittuCount++;
+  $("#thittuBox").replaceChildren(el("div", "bub her", CONFIG.thittulu[i % CONFIG.thittulu.length]));
+  setTimeout(() => {
+    if (thittuCount === i + 1) $("#thittuBox").append(el("div", "bub me", CONFIG.replies[i % CONFIG.replies.length]));
+  }, 700);
+};
 $("#sendWish").onclick = () => {
   const w = $("#wish").value.trim();
-  if (!w){ toast("Mundu nee wish raayi."); $("#wish").focus(); return; }
-  sendWA("Naa 2027 wish: " + w);
+  if (!w){ toast("Mundhu nee wish raayi bro."); $("#wish").focus(); return; }
+  sendWA("Bro, naa 2027 wish: " + w);
 };
 
 /* Scroll animations */
@@ -982,10 +1010,9 @@ const seen = new IntersectionObserver(entries => entries.forEach(e => {
   if (!e.isIntersecting) return;
   seen.unobserve(e.target);
   if (e.target.id === "chat") playCall();
-  else if (e.target.id === "end") $("#sun").classList.add("up");
   else e.target.classList.add("in");
 }), {threshold: .15});
-$$(".rv, #chat, #end").forEach(n => seen.observe(n));
+$$(".rv, #chat").forEach(n => seen.observe(n));
 </script>
 </body>
 </html>
