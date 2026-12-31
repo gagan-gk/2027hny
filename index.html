@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nee kosam, 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;700;800&family=Hind+Guntur:wght@400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#07111f; --ink:#1d1a2b; --rice:#fbf6ea;
+  --haldi:#f5b82e; --kumkum:#b8263f; --leaf:#1f7a5c; --sky:#8fd0e8;
+  --display:"Baloo Tammudu 2",system-ui,sans-serif;
+  --body:"Hind Guntur",system-ui,sans-serif;
+  --hand:"Kalam",cursive;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--rice);font:400 1.06rem/1.6 var(--body);overflow-x:hidden}
+body.locked{overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+[hidden]{display:none!important}
+
+section{padding:80px 20px;background:linear-gradient(var(--a),var(--b));overflow:hidden}
+.wrap{max-width:680px;margin:0 auto;position:relative}
+h1,h2{font-family:var(--display);line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(1.9rem,8vw,2.8rem);font-weight:700;margin-bottom:8px}
+.sub{max-width:34em;margin-bottom:26px;opacity:.92}
+.btn{background:var(--haldi);color:var(--ink);font-weight:600;padding:13px 22px;border-radius:12px;min-height:48px;transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.center{text-align:center}
+
+/* Clipart */
+.art{--s:56px;width:var(--s);height:var(--s);font-size:calc(var(--s)*.8);line-height:1.2;display:inline-block;vertical-align:middle;flex:none}
+.art.big{--s:92px;display:block;margin-bottom:10px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(4deg)}}
+
+/* Scroll reveal */
+.rv{opacity:0;transform:translateY(38px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.2,1.3,.4,1)}
+.rv.in{opacity:1;transform:none}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#sound{position:fixed;right:14px;bottom:14px;z-index:45;background:var(--rice);color:var(--ink);border-radius:12px;padding:9px 14px;font-weight:600;font-size:.92rem;box-shadow:0 4px 14px #0006}
+#toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,24px);background:var(--rice);color:var(--ink);padding:12px 18px;border-radius:12px;width:max-content;max-width:88vw;opacity:0;pointer-events:none;transition:.3s;z-index:60;box-shadow:0 6px 24px #0007}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Incoming call screen */
+#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 38%,#1b3a5c,var(--night) 65%);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:24px;transition:opacity .8s,visibility .8s,transform .8s}
+#gate.gone{opacity:0;visibility:hidden;transform:scale(1.15)}
+#gate h1{font-size:2.3rem;margin-top:8px}
+#caller{position:relative;width:132px;height:132px;border-radius:50%;background:var(--rice);display:grid;place-items:center}
+#caller::before,#caller::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--haldi);animation:ring 2s ease-out infinite}
+#caller::after{animation-delay:1s}
+@keyframes ring{to{transform:scale(2);opacity:0}}
+#caller .art{--s:78px;animation:shake .9s infinite}
+@keyframes shake{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(-13deg)}20%,40%{transform:rotate(13deg)}}
+.calls{display:flex;gap:22px}
+.calls .btn{min-width:124px}
+#open{background:#3fc598;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+#cut{background:var(--kumkum);color:var(--rice)}
+
+/* Hero */
+#hero{--a:#07111f;--b:#0f2138;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;position:relative}
+#rosette{position:absolute;width:min(150vw,820px);left:50%;top:50%;margin:calc(min(150vw,820px)/-2) 0 0 calc(min(150vw,820px)/-2);opacity:.28;pointer-events:none;animation:spin 140s linear infinite}
+#rosette path{fill:none;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.15}}
+.shoot{position:absolute;top:12%;left:-140px;width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);animation:shoot 8s linear infinite}
+@keyframes shoot{0%,72%{transform:rotate(16deg) translateX(0);opacity:0}74%{opacity:1}90%,100%{transform:rotate(16deg) translateX(130vw);opacity:0}}
+.mini{position:absolute;bottom:-70px;width:28px;height:38px;border-radius:12px 12px 6px 6px;background:linear-gradient(#f7a53b,#ffe08a);box-shadow:0 0 26px #ffb84d;animation:up linear infinite}
+@keyframes up{50%{margin-left:34px}to{transform:translateY(-115vh) scale(.4);margin-left:-12px;opacity:.2}}
+#moon{position:absolute;top:26px;right:24px;width:60px;height:60px;border-radius:50%;background:#fff3cf;box-shadow:0 0 44px #ffe9a877,inset -9px -7px 0 #ecd9a2;z-index:2}
+.te{font-family:var(--display);font-size:1.25rem;color:var(--haldi);margin-bottom:8px}
+h1{font-size:clamp(2.5rem,12vw,4.8rem);font-weight:800}
+#clock{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px auto;max-width:460px}
+#clock b{display:block;font:800 clamp(3.2rem,17vw,6rem)/1 var(--display);font-variant-numeric:tabular-nums}
+#clock span{font-size:.95rem;opacity:.85}
+.tickpop{animation:tickpop .35s}
+@keyframes tickpop{40%{transform:scale(1.14);color:var(--haldi)}}
+#arrived{font-size:1.2rem;margin:20px 0 26px}
+#ten{position:fixed;inset:0;z-index:39;display:grid;place-items:center;background:#07111fd9;pointer-events:none;font:800 58vw/1 var(--display);color:var(--haldi)}
+#ten b{animation:ten 1s ease-out}
+@keyframes ten{from{transform:scale(2.4);opacity:0}30%{transform:scale(1);opacity:1}}
+
+/* Night call */
+#call{--a:#0f2138;--b:#152745}
+#call svg{width:100%;display:block}
+#chat{min-height:330px;display:flex;flex-direction:column;gap:12px;margin:22px 0}
+.bub{max-width:80%;padding:12px 16px;border-radius:16px;animation:bub .5s cubic-bezier(.2,1.6,.4,1)}
+.bub.her{align-self:flex-start;background:var(--haldi);color:var(--ink);border-bottom-left-radius:3px;transform-origin:0 100%}
+.bub.me{align-self:flex-end;background:var(--sky);color:var(--ink);border-bottom-right-radius:3px;transform-origin:100% 100%}
+@keyframes bub{from{transform:scale(.2);opacity:0}}
+
+/* Letter */
+#letter{--a:#152745;--b:#1b2f52}
+#envelope{display:block;width:min(100%,360px);margin:0 auto;aspect-ratio:3/2;background:#ead9b5;border-radius:10px;position:relative;perspective:800px;box-shadow:0 14px 34px #0006;color:var(--ink);transition:transform .5s .6s,opacity .5s .6s}
+#envelope::before{content:"";position:absolute;inset:0;background:#d3bb87;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s}
+#envelope i{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px;width:64px;height:64px;border-radius:50%;background:var(--kumkum);color:var(--rice);display:grid;place-items:center;font:700 1.05rem var(--display);transition:.4s;animation:pulse 1.6s infinite}
+#envelope span{position:absolute;bottom:12px;left:0;right:0;font-family:var(--hand);font-size:1.15rem}
+#envelope.open::before{transform:rotateX(180deg)}
+#envelope.open i{opacity:0;animation:none;transform:scale(2)}
+#envelope.open{transform:translateY(50px) scale(.9);opacity:0}
+#paper{background:var(--rice);color:var(--ink);font:400 1.18rem/1.75 var(--hand);padding:30px 24px;border-radius:6px;box-shadow:0 14px 34px #0006;animation:paper .9s cubic-bezier(.2,1.2,.4,1)}
+@keyframes paper{from{transform:translateY(80px) scale(.7) rotate(-4deg);opacity:0}}
+#paper p{opacity:0;transform:translateY(10px);transition:1s;margin-bottom:16px}
+#paper p.on{opacity:1;transform:none}
+#paper p:last-child{margin-bottom:0;font-weight:700}
+
+/* Flip cards */
+#cards{--a:#1b2f52;--b:#33386a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:14px}
+.card{height:220px;perspective:900px;padding:0;text-align:left}
+.card .inner{display:block;position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,1.5,.5,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;padding:16px;display:flex;flex-direction:column;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.front{font:700 1.35rem/1.12 var(--display);justify-content:space-between}
+.back{background:var(--rice);color:var(--ink);transform:rotateY(180deg);font-size:.98rem;line-height:1.42;justify-content:center}
+
+/* Photos */
+#photos{--a:#33386a;--b:#33386a}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+figure{background:var(--rice);color:var(--ink);padding:10px 10px 14px;border-radius:4px}
+figure img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+figcaption{font-family:var(--hand);margin-top:8px;text-align:center}
+
+/* Court */
+#court{--a:#33386a;--b:#463c6d}
+.case{background:var(--rice);color:var(--ink);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.case b{display:block;font:700 1.2rem/1.2 var(--display);margin-bottom:4px}
+#verdict{background:var(--rice);color:var(--ink);border-radius:14px;padding:26px 20px;margin-top:10px;animation:jolt .5s .32s}
+#verdict p{margin-top:14px}
+.stamp{display:block;width:max-content;max-width:100%;margin:8px auto 22px;padding:8px 18px;border:5px double var(--kumkum);border-radius:8px;color:var(--kumkum);font:800 1.6rem/1.1 var(--display);transform:rotate(-7deg);animation:stamp .4s cubic-bezier(.5,0,1,.6) backwards}
+@keyframes stamp{from{transform:rotate(18deg) scale(4);opacity:0}}
+@keyframes jolt{20%{transform:translate(-7px,5px)}45%{transform:translate(6px,-4px)}70%{transform:translate(-3px,2px)}}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 12px}
+.out{background:#fff;border-radius:12px;padding:14px 8px;font-weight:600;box-shadow:inset 0 0 0 2px #1d1a2b22;transition:transform .2s}
+.out:active{transform:scale(.93)}
+.out .art{display:block;margin:0 auto 6px}
+#later{text-decoration:underline;padding:12px;width:100%}
+
+/* Open when */
+#when{--a:#463c6d;--b:#573f70}
+details{background:var(--rice);color:var(--ink);border-radius:12px;margin-bottom:12px}
+summary{padding:12px 16px;font-weight:600;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .art{--s:42px}
+details p{padding:4px 18px 20px;font:400 1.13rem/1.65 var(--hand)}
+details[open] p{animation:bub .45s ease-out}
+#today{margin-top:32px;border:2px dashed var(--haldi);border-radius:14px;padding:20px}
+#today h3{font:700 1.25rem var(--display);color:var(--haldi)}
+
+/* Muggu */
+#mugguSec{--a:#573f70;--b:#7a4468}
+#muggu{display:block;width:min(100%,480px);aspect-ratio:1;margin:0 auto;border-radius:14px;touch-action:none;cursor:crosshair;box-shadow:0 14px 34px #0005}
+.tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #0004;transition:transform .2s}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--rice);transform:scale(1.12)}
+
+/* Lantern */
+#letgo{--a:#7a4468;--b:#93485c}
+.field{width:100%;background:var(--rice);color:var(--ink);border:0;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.lantern{position:fixed;left:50%;bottom:-180px;width:128px;min-height:150px;margin-left:-64px;padding:18px 12px;background:linear-gradient(#f7a53b,#ffe08a);color:#4b2208;border-radius:44px 44px 18px 18px;display:grid;place-items:center;text-align:center;font:400 .95rem/1.3 var(--hand);overflow:hidden;overflow-wrap:anywhere;box-shadow:0 0 54px #ffb84d;z-index:41;pointer-events:none;animation:rise 7s ease-in forwards}
+@keyframes rise{50%{margin-left:-36px}to{transform:translateY(-135vh) scale(.35);margin-left:-86px;opacity:0}}
+
+/* Coupons */
+#coupons{--a:#93485c;--b:#a04a4b}
+.ticket{background:var(--rice);color:var(--ink);border-radius:12px;margin-bottom:14px;display:flex;align-items:center;gap:12px;padding:14px}
+.ticket div{flex:1;border-right:2px dashed #1d1a2b55;padding-right:10px}
+.ticket b{display:block;font:700 1.15rem/1.2 var(--display)}
+.ticket button{color:var(--kumkum);font-weight:600;padding:12px 4px;min-height:48px}
+.ticket .art{--s:46px}
+
+/* Finale */
+#finale{background:linear-gradient(#a04a4b,#e98b55 40%,#ffd98f 66%,#ffeec4);padding-bottom:110px}
+.panel{background:var(--rice);color:var(--ink);border-radius:16px;padding:24px 20px}
+.panel .field{background:#fff;box-shadow:inset 0 0 0 2px #1d1a2b33}
+#end{color:var(--ink);text-align:center;margin-top:120px}
+#sun{position:relative;width:150px;height:150px;margin:0 auto 90px;transform:translateY(190px) scale(.6);opacity:0;transition:transform 2.6s cubic-bezier(.2,.8,.3,1),opacity 1.6s}
+#sun.up{transform:none;opacity:1}
+#sun::before{content:"";position:absolute;inset:-70px;border-radius:50%;background:repeating-conic-gradient(#fff3b0 0 9deg,transparent 9deg 20deg);-webkit-mask:radial-gradient(circle,#000 45%,transparent 70%);mask:radial-gradient(circle,#000 45%,transparent 70%);animation:spin 40s linear infinite}
+#sun::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c9,#ffc531 65%,#f79a2d);box-shadow:0 0 70px #ffd45e}
+#end h2{font-size:clamp(2.3rem,11vw,4rem);font-weight:800}
+#end p{margin:10px auto 22px;max-width:26em}
+#end small{display:block;margin-top:60px;font-size:.8rem}
+#end a{color:inherit}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #rosette path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <div>
+    <p>Incoming call</p>
+    <h1 data-me></h1>
+  </div>
+  <div id="caller"><i data-art="1f4de"></i></div>
+  <p>College lo nuvvu call chesedanivi.<br>Ee sari nenu chestunna.</p>
+  <div class="calls">
+    <button class="btn" id="cut">Cut</button>
+    <button class="btn" id="open">Lift chey</button>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="ten" aria-hidden="true" hidden></div>
+<button id="sound">Music on</button>
+<div id="toast" role="status"></div>
+
+<section id="hero">
+  <svg id="rosette" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+  <div class="shoot"></div>
+  <button id="moon" aria-label="Moon"></button>
+  <div class="wrap">
+    <p class="te" lang="te">నూతన సంవత్సర శుభాకాంక్షలు</p>
+    <h1 id="headline">2027 vasthondi, <span data-her></span></h1>
+    <div id="clock">
+      <div><b id="hh">00</b><span>gantalu</span></div>
+      <div><b id="mm">00</b><span>nimishalu</span></div>
+      <div><b id="ss">00</b><span>seconds</span></div>
+    </div>
+    <p id="arrived" hidden>Kotha year. First wish naade avvali anukunna.</p>
+    <button class="btn" id="boom">Fireworks kaalchu</button>
+  </div>
+</section>
+
+<section id="call">
+  <div class="wrap">
+    <h2 class="rv">Aa night phone calls</h2>
+    <p class="sub rv">Exam mundu rathri. Rendu illu, okate phone call.</p>
+    <svg class="rv" viewBox="0 0 360 200" aria-hidden="true">
+      <g fill="#fff"><circle cx="150" cy="20" r="1.5"/><circle cx="185" cy="44" r="1"/><circle cx="212" cy="16" r="1.5"/><circle cx="50" cy="18" r="1"/><circle cx="310" cy="22" r="1.5"/></g>
+      <path d="M0 40H130V200H0zM230 40H360V200H230z" fill="#07101d"/>
+      <g fill="#1c2f4d"><rect x="24" y="168" width="34" height="32"/><rect x="72" y="168" width="34" height="32"/><rect x="254" y="168" width="34" height="32"/><rect x="302" y="168" width="34" height="32"/></g>
+      <rect x="24" y="62" width="82" height="92" rx="5" fill="#f5b82e"/>
+      <path d="M42 154V112a23 23 0 0 1 46 0v42z" fill="#1d1a2b"/>
+      <circle cx="65" cy="113" r="15" fill="#c98d64"/>
+      <path d="M38 154q27-30 54 0z" fill="#b8263f"/>
+      <rect x="78" y="105" width="6" height="18" rx="2" fill="#fbf6ea"/>
+      <rect x="24" y="62" width="82" height="92" rx="5" fill="none" stroke="#fbf6ea" stroke-width="3"/>
+      <rect x="254" y="62" width="82" height="92" rx="5" fill="#8fd0e8"/>
+      <circle cx="295" cy="113" r="15" fill="#b87a52"/>
+      <path d="M279 110a16 17 0 0 1 32 0q-16-10-32 0z" fill="#1d1a2b"/>
+      <path d="M268 154q27-30 54 0z" fill="#1f7a5c"/>
+      <rect x="276" y="105" width="6" height="18" rx="2" fill="#fbf6ea"/>
+      <rect x="254" y="62" width="82" height="92" rx="5" fill="none" stroke="#fbf6ea" stroke-width="3"/>
+      <path d="M106 100C150 150 210 150 254 100" fill="none" stroke="#fbf6ea" stroke-width="2" stroke-dasharray="4 5"/>
+      <g class="pulse" fill="#f5b82e">
+        <circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M106 100C150 150 210 150 254 100"/></circle>
+        <circle r="3.5"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M106 100C150 150 210 150 254 100"/></circle>
+      </g>
+    </svg>
+    <div id="chat"></div>
+    <div class="center"><button class="btn line" id="replay">Malli play chey</button></div>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="wrap">
+    <i data-art="1f4e8" data-size="big"></i>
+    <h2 class="rv">Neeku oka letter</h2>
+    <p class="sub rv">Forward message kaadu. Nee kosam rasindi.</p>
+    <button id="envelope"><i>2027</i><span>Tap chesi open chey</span></button>
+    <div id="paper" hidden></div>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="wrap">
+    <i data-art="1f31f" data-size="big"></i>
+    <h2 class="rv">Nuvvu enduku special ante</h2>
+    <p class="sub rv">Okko card tap chey.</p>
+    <div class="cards" id="cardList"></div>
+  </div>
+</section>
+
+<section id="photos" hidden>
+  <div class="wrap">
+    <h2 class="rv">Mana memories</h2>
+    <div class="photos" id="photoList"></div>
+  </div>
+</section>
+
+<section id="court">
+  <div class="wrap">
+    <i data-art="2696" data-size="big"></i>
+    <h2 class="rv">Best Friend Court</h2>
+    <p class="sub rv">Nee meeda konni complaints vachayi. Complaint chesindi nene. Judge kuda nene.</p>
+    <div id="caseList"></div>
+    <div class="center"><button class="btn" id="judge">Theerpu cheppandi</button></div>
+    <div id="verdict" hidden>
+      <span class="stamp">CASE KOTTESAAM</span>
+      <div id="verdictText"></div>
+      <div class="outs" id="outList"></div>
+      <button id="later">Ippudu kaadu</button>
+    </div>
+  </div>
+</section>
+
+<section id="when">
+  <div class="wrap">
+    <h2 class="rv">Ila anipinchinappudu open chey</h2>
+    <p class="sub rv">Anni ippude chadavaku. Avasaram unnappudu malli raa.</p>
+    <div id="whenList"></div>
+    <div id="today" class="rv">
+      <h3>Ee roju chitti</h3>
+      <p id="daily"></p>
+      <small>Repu vasthe kothadi untundi.</small>
+    </div>
+  </div>
+</section>
+
+<section id="mugguSec">
+  <div class="wrap">
+    <i data-art="1f33c" data-size="big"></i>
+    <h2 class="rv">Nee 2027 muggu vey</h2>
+    <p class="sub rv">Velitho oka geetha geey. Migatha muggu adhe vesukuntundi.</p>
+    <canvas id="muggu" width="900" height="900" aria-label="Muggu drawing area"></canvas>
+    <div class="tools" id="swatches"></div>
+    <div class="tools">
+      <button class="btn" id="magic">Magic muggu</button>
+      <button class="btn line" id="undo">Undo</button>
+      <button class="btn line" id="clear">Clear</button>
+      <button class="btn line" id="save">Save chey</button>
+    </div>
+  </div>
+</section>
+
+<section id="letgo">
+  <div class="wrap">
+    <i data-art="1f3ee" data-size="big"></i>
+    <h2 class="rv">2026 lone vadileyyi</h2>
+    <p class="sub rv">Ninnu baadha pettina okka vishayam type chey, lantern lo egaraveddam. Idi ekkada save avvadu, naaku kuda kanipinchadu.</p>
+    <input class="field" id="heavy" maxlength="80" placeholder="Edaina parledu" aria-label="Vadileyyalsina vishayam">
+    <button class="btn" id="release">Lantern vadulu</button>
+  </div>
+</section>
+
+<section id="coupons">
+  <div class="wrap">
+    <h2 class="rv">Naa nunchi 2027 coupons</h2>
+    <p class="sub rv">Expiry ledu. Eppudu kavalante appudu vaadu.</p>
+    <div id="couponList"></div>
+  </div>
+</section>
+  
+<section id="thittu" style="--a:#a04a4b;--b:#a04a4b">
+  <div class="wrap">
+    <i data-art="1f621" data-size="big"></i>
+    <h2 class="rv">Nannu thittu, free</h2>
+    <p class="sub rv">Kopam vachina, bore kottina, ee button neede. New Year offer.</p>
+    <div id="thittuBox" style="min-height:130px;display:flex;flex-direction:column;gap:12px"></div>
+    <button class="btn" id="thittuBtn">Thittu</button>
+  </div>
+  <script>
+  (() => {
+    // Tanu nijamga vaade thittulu ikkada pettu
+    const THITTULU = ["Orey dunnapotha!", "Gaadidha!", "Kothi mokham!", "Buddhi unda neeku?", "Sannasi!", "Nee mokham, po!"];
+    const REPLIES = ["Ledu, inka cheppu.", "Idi vinnanu. Kothadi undaa?", "Sare madam, tappu naade.", "Thank you, day complete ayyindi."];
+    const box = document.getElementById("thittuBox");
+    let n = 0;
+    const bubble = (who, text) => {
+      const b = document.createElement("div");
+      b.className = "bub " + who;
+      b.textContent = text;
+      box.append(b);
+    };
+    document.getElementById("thittuBtn").onclick = () => {
+      const i = n++;
+      box.replaceChildren();
+      bubble("her", THITTULU[i % THITTULU.length]);
+      setTimeout(() => {
+        if (n === i + 1) bubble("me", REPLIES[i % REPLIES.length]);
+      }, 700);
+    };
+  })();
+  </script>
+</section>
+  
+<section id="finale">
+  <div class="wrap">
+    <div class="panel rv">
+      <h2>2027 lo neeku em kavali?</h2>
+      <p class="sub">Chinnadaina, peddadaina raayi. Naaku pampisthe gurthu pettukunta.</p>
+      <textarea class="field" id="wish" rows="4" aria-label="Nee 2027 wish"></textarea>
+      <button class="btn" id="sendWish">WhatsApp lo pampu</button>
+    </div>
+    <div id="end">
+      <div id="sun"></div>
+      <h2>Happy New Year, <span data-her></span></h2>
+      <p>Ee page ekkadiki podu. Nenu kuda.</p>
+      <button class="btn line" id="again">Inkosari fireworks</button>
+      <small>Clipart: <a href="https://googlefonts.github.io/noto-emoji-files/">Noto Animated Emoji</a> by Google and <a href="https://github.com/jdecked/twemoji">Twemoji</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ========= IKKADA MARCHU ========= */
+const CONFIG = {
+  herName: "Ravalika",          // tana nickname
+  myName: "GK",  // nee peru
+  whatsapp: "",               // optional: "91XXXXXXXXXX". Khaali ga unte tane contact select chestundi
+
+  // Night call dialogues. Mee real matalu gurthunte marchu
+  call: [
+    ["her", "Ee topic important. pandakunda vinu."],
+    ["me", "Artham kaledu. Malli cheppu."],
+    ["her", "Sare, malli first nunchi cheptha manchiga vinu."],
+    ["me", "Hammaya Ippudu artham ayyindi!"]
+  ],
+
+  letter: [
+    "Hey {her},",
+    "College lo night phone calls gurthunnaya? Nuvvu nerchukunnadi antha, call chesi naaku explain chesedanivi.",
+    "Nee exams neeku unna, naa kosam time teesukunnav. Nenu exams clear chesanante, daaniki pedda reason nuvve. Appudu sarigga thanks cheppano ledo gurthuledu. So ippudu cheptunna: thank you, nijamga.",
+    "Ippatiki naa mind lo em vachina, filter lekunda cheppagalige okke okka person nuvvu.",
+    "Madhyalo manam chala rojulu matladukoledu. Kani malli matladadam start chesam, and I'm really glad we did.",
+    "Nuvvu manushulni nammuthav. Adi nee weakness kaadu. Kani 2027 lo aa nammakaniki value ichhe vaalle nee pakkana undali. Evaraina baadha pedithe naa daggariki raa. 'Nenu appude cheppa' ani ananu. Just vintanu.",
+    "2027 lo neeku manchi navvulu, manchi nidra, manchi manushulu dorakali. Naaku nuvvu dorikinattu.",
+    "Happy New Year.",
+    "- {me}"
+  ],
+
+  // [clipart code, title, text]
+  cards: [
+    ["1f4de", "Night phone classes", "Nuvvu nerchukunnadi naaku kuda nerpinchav. Naa best teacher nuvve."],
+    ["1f393", "Naa exams, nee effort", "Marks memo meeda naa peru undi. Kani sagam credit needi."],
+    ["1f4ac", "Filter avasaram ledu", "Neetho matladetappudu 'idi cheppala vadda' ani aalochinchanu."],
+    ["1f3eb", "Class nunchi ikkadi varaku", "Classmate ga parichayam. Best friend ga migilipoyav."],
+    ["1f44b", "Malli hi", "Antha gap tarvatha kuda malli matladukunnam. Andariki adhi kudaradu."],
+    ["1f91d", "Nammakam", "Nee manasulo unnavi naatho share chestav. Daani value naaku telusu."],
+    ["1f4aa", "Godava aina sare", "Manam godava paddam. Aina ikkade unnam. Adi strong friendship."],
+    ["1f60a", "Nuvvu nuvve", "Naa daggara strong ga natinchakkarledu. Ela unte ala raa."]
+  ],
+
+  // Example: ["photo1.jpg", "Caption"]. Photos ni index.html pakkane upload chey
+  photos: [],
+
+  cases: [
+    ["1f6b6", "'Bayataki veldham' ante raavu", "Evarevarithono velthav. Naatho matram 'next time'. Chala next times ayyayi, pandhi."],
+    ["1f648", "Naa warnings vinavu", "Nenu 'jaagratha' anta. Nuvvu 'em kadh le' antav. Tarvatha nuvve baadha padkunta na deggarki osthav inka kalisi navvukuntam."],
+    ["1f624", "Nannu thittadam", "Telugu lo unna thittulanni nanne thidthav. Kani nuvvu thittakapothe, emaindo ani naake tension."]
+  ],
+  verdict: [
+    "Nee choices neeve. Evarinaina nammadam nee tappu kaadu. Aa nammakanni paadu chesthe, adi vaalla tappu.",
+    "Edupu vasthe eppudaina raa. 'Nenu appude cheppa' ane dialogue ni ee court ban chesindi.",
+    "Shiksha okkate: 2027 lo naatho okkasari bayataki raavali. Place nuvve choose chey."
+  ],
+  outings: [
+    ["2615", "Chai"],
+    ["1f35b", "Biryani"],
+    ["1f3ac", "Movie"],
+    ["1f333", "Just walking"]
+  ],
+
+  when: [
+    ["1f622", "Sad ga unnappudu", "Ventane okay avvalsina avasaram ledu. Edupu vasthe edvu. Tarvatha neellu thaagi naaku 'hi' ani pampu. Migathadi nenu chuskunta."],
+    ["1f917", "Ontariga anipinchinappudu", "Ee page motham nee okkadaani kosame chesanu. Nee gurinchi aalochinche vaallu unnaru. Nenu okadini, already confirmed."],
+    ["1f914", "Kothaga evarinaina nammalanipinchinappudu", "Moodu questions: vaallatho unnappudu nuvvu nuvvu la untunnava? Nuvvu 'no' ante respect chestara? Kalisaka happy ga untava, leda alasipothava? Answer neeke telusthundi."],
+    ["1f92f", "Overthinking start ainappudu", "Nee mind cheppe prathi maata nijam kaadu. Naaku voice note pettu, entha length aina parledu."],
+    ["1f634", "Nidra pattanappudu", "Ee roju nuvvu cheyagaliginantha chesav. Migathadi repu chuskundam. Ippudu phone pakkana pettu."],
+    ["1f973", "Happy ga unnappudu", "Idi naaku first cheppali! Call, text, voice note, edaina okay."],
+    ["1f621", "Naa meeda kopam vachinappudu", "Thittu, parledu. Kani silent ga undaku. Aa silence manam already try chesam, assalu baaledu."]
+  ],
+
+  daily: [
+    "Ee roju neellu thaagava? First adi.",
+    "Chinna win kuda win ye. Okati cheppu naaku.",
+    "Rest teeskodam laziness kaadu.",
+    "Evarito compare cheskoku. Nee pace neede.",
+    "Neeku ishtamaina paata okati full volume lo vinu.",
+    "'No' ani cheppadam kuda full answer ye.",
+    "Bayataki velli konchem nadu. Padi nimishalu chalu.",
+    "Tinnava? Tinnaka migathadi aalochiddam.",
+    "Meme kavala? Adugu, stock undi.",
+    "Kastam ga unte cheppu. Cheppalani lekapothe just 'hi' pampu."
+  ],
+
+  coupons: [
+    ["1f4de", "Reverse night call", "Appudu nuvvu call chesi naaku help chesav. Ee sari naa turn."],
+    ["1f3a4", "Unlimited rant", "Nuvvu cheppu, nenu vinta. Time limit ledu."],
+    ["1f442", "Advice lekunda vinadam", "Suggestions ivvanu. Just vintanu."],
+    ["1f35b", "Food treat", "Em tinalo nuvve decide chey. Bill naadi."],
+    ["1f3c6", "Nuvve correct", "Oka argument lo automatic ga nuvvu gelichinatte."]
+  ],
+
+  moon: [
+    "Moon ni tap chesava? Anni notice chestav nuvvu.",
+    "Inkosari tap chesav. Curious ye.",
+    "Sare, secret: ee page chesetappudu nuvvu navvali anukunna."
+  ]
+};
+/* ================================= */
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const fill = t => t.replaceAll("{her}", CONFIG.herName).replaceAll("{me}", CONFIG.myName);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function el(tag, cls, text){
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+}
+function toast(text){
+  const t = $("#toast");
+  t.textContent = text;
+  t.classList.add("on");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("on"), 3800);
+}
+function sendWA(text){
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+}
+
+/* Clipart: animated Noto, adi lekapothe Twemoji, adi kuda lekapothe phone emoji */
+function art(code, size = "", lazy = true){
+  const cls = ("art " + size).trim();
+  const still = `https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/${code}.svg`;
+  const moving = `https://fonts.gstatic.com/s/e/notoemoji/latest/${code}/512.webp`;
+  const list = calm ? [still] : [moving, still];
+  const img = el("img", cls);
+  let i = 0;
+  img.alt = "";
+  if (lazy) img.loading = "lazy";
+  img.onerror = () => {
+    if (++i < list.length) img.src = list[i];
+    else img.replaceWith(el("span", cls, String.fromCodePoint(parseInt(code, 16))));
+  };
+  img.src = list[0];
+  return img;
+}
+$$("[data-art]").forEach(n => n.replaceWith(art(n.dataset.art, n.dataset.size, !n.closest("#gate"))));
+$$("[data-her]").forEach(n => n.textContent = CONFIG.herName);
+$$("[data-me]").forEach(n => n.textContent = CONFIG.myName);
+
+/* Fireworks, sparks, confetti */
+const fx = $("#fx"), c = fx.getContext("2d");
+const COLORS = ["#f5b82e", "#ff5c77", "#3fc598", "#f49abb", "#8fd0e8", "#fff1c9"];
+let W, H, parts = [], rockets = [], running = false, last = 0;
+function resize(){
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  fx.width = W * d; fx.height = H * d;
+  c.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener("resize", resize);
+resize();
+
+function wake(){
+  if (running) return;
+  running = true;
+  last = performance.now();
+  requestAnimationFrame(frame);
+}
+function burst(x, y, n = calm ? 18 : 70, power = 1){
+  const color = pick(COLORS), second = pick(COLORS), ringShape = Math.random() < .3;
+  for (let i = 0; i < n; i++){
+    const a = Math.PI * 2 * i / n;
+    const v = (ringShape ? 4 : 1 + Math.random() * 4.4) * power;
+    parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: .045, life: 1,
+      fade: .011 + Math.random() * .012, color: i % 3 ? color : second});
+  }
+  wake();
+}
+function rocket(){
+  rockets.push({x: W * (.12 + Math.random() * .76), y: H, v: H / 55, ty: H * (.1 + Math.random() * .38)});
+  wake();
+}
+function skyText(text){
+  const o = document.createElement("canvas"), k = o.getContext("2d");
+  o.width = 260; o.height = 100;
+  k.font = "800 96px 'Baloo Tammudu 2', sans-serif";
+  k.textAlign = "center"; k.textBaseline = "middle";
+  k.fillText(text, 130, 54);
+  const data = k.getImageData(0, 0, 260, 100).data, scale = Math.min(W * .9, 560) / 260;
+  for (let y = 0; y < 100; y += 4) for (let x = 0; x < 260; x += 4){
+    if (data[(y * 260 + x) * 4 + 3] < 128) continue;
+    parts.push({text: true, age: 0, life: 1, x: W / 2, y: H * .35, x0: W / 2, y0: H * .35,
+      tx: W / 2 + (x - 130) * scale, ty: H * .35 + (y - 50) * scale, color: pick(COLORS)});
+  }
+  wake();
+}
+function confetti(){
+  for (let i = 0; i < (calm ? 20 : 110); i++){
+    parts.push({conf: true, x: W / 2, y: H * .55, vx: (Math.random() - .5) * 13, vy: -4 - Math.random() * 11,
+      g: .24, life: 1, fade: .006 + Math.random() * .005, rot: Math.random() * 6, color: pick(COLORS)});
+  }
+  wake();
+}
+function frame(t){
+  const dt = Math.min((t - last) / 16.7, 3);
+  last = t;
+  c.globalCompositeOperation = "destination-out";
+  c.globalAlpha = .25;
+  c.fillStyle = "#000";
+  c.fillRect(0, 0, W, H);
+  c.globalCompositeOperation = "source-over";
+
+  rockets = rockets.filter(r => {
+    r.y -= r.v * dt;
+    c.globalAlpha = 1; c.fillStyle = "#fff1c9";
+    c.beginPath(); c.arc(r.x, r.y, 2.6, 0, 7); c.fill();
+    if (r.y > r.ty) return true;
+    burst(r.x, r.y);
+    return false;
+  });
+
+  for (const p of parts){
+    if (p.text){
+      p.age += dt / 60;
+      if (p.age < .8){
+        const e = 1 - Math.pow(1 - p.age / .8, 3);
+        p.x = p.x0 + (p.tx - p.x0) * e;
+        p.y = p.y0 + (p.ty - p.y0) * e;
+      } else if (p.age > 3){
+        p.y += (p.age - 3) * 4 * dt;
+        p.life = 1 - (p.age - 3) / 1.2;
+      }
+    } else {
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.vy += p.g * dt; p.vx *= .988;
+      p.life -= p.fade * dt;
+    }
+    c.globalAlpha = Math.max(p.life, 0);
+    c.fillStyle = p.color;
+    if (p.conf){
+      p.rot += .15 * dt;
+      c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.fillRect(-5, -3, 10, 6); c.restore();
+    } else {
+      c.beginPath(); c.arc(p.x, p.y, 2.2, 0, 7); c.fill();
+    }
+  }
+  parts = parts.filter(p => p.life > 0 && p.y < H + 40);
+  c.globalAlpha = 1;
+  if (parts.length || rockets.length) requestAnimationFrame(frame);
+  else { running = false; c.clearRect(0, 0, W, H); }
+}
+function show(ms){
+  const end = Date.now() + (calm ? 1200 : ms);
+  (function next(){
+    rocket();
+    if (Date.now() < end) setTimeout(next, calm ? 700 : 300);
+  })();
+}
+function grandShow(){
+  skyText("2027");
+  show(12000);
+  if (!calm) setTimeout(() => skyText("2027"), 7000);
+}
+$("#boom").onclick = () => show(2600);
+$("#again").onclick = () => { skyText("2027"); show(5000); confetti(); };
+document.addEventListener("click", e => {
+  if (!calm && e.clientX && e.target.id !== "muggu") burst(e.clientX, e.clientY, 12, .5);
+});
+
+/* Countdown, India time */
+const TARGET = new Date("2027-01-01T00:00:00+05:30").getTime();
+const preview = new URLSearchParams(location.search).has("preview");
+let arrived = false, opened = false, shown = -1;
+function setNum(id, n){
+  const node = $(id), text = String(n).padStart(2, "0");
+  if (node.textContent === text) return;
+  node.textContent = text;
+  node.classList.remove("tickpop");
+  void node.offsetWidth;
+  node.classList.add("tickpop");
+}
+function tick(){
+  if (arrived) return;
+  const left = preview ? 0 : TARGET - Date.now();
+  if (left <= 0){
+    arrived = true;
+    $("#ten").hidden = true;
+    $("#clock").hidden = true;
+    $("#arrived").hidden = false;
+    $("#headline").textContent = "Happy New Year, " + CONFIG.herName;
+    if (opened){ grandShow(); toast("Happy New Year, " + CONFIG.herName + "!"); }
+    return;
+  }
+  const s = Math.ceil(left / 1000);
+  if (s === shown) return;
+  shown = s;
+  setNum("#hh", Math.floor(s / 3600));
+  setNum("#mm", Math.floor(s / 60) % 60);
+  setNum("#ss", s % 60);
+  if (s <= 10 && opened){
+    $("#ten").hidden = false;
+    $("#ten").replaceChildren(el("b", "", String(s)));
+  }
+}
+tick();
+setInterval(tick, 200);
+
+/* Music: browser lo ne generate avuthundi */
+let ac = null, musicOn = false, musicTimer, note = 4;
+const SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99, 880];
+function pluck(){
+  note = Math.max(0, Math.min(SCALE.length - 1, note + pick([-2, -1, -1, 1, 1, 2])));
+  if (Math.random() < .25) return;
+  const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime;
+  o.type = "triangle";
+  o.frequency.value = SCALE[note];
+  v.gain.setValueAtTime(.0001, t);
+  v.gain.exponentialRampToValueAtTime(.09, t + .02);
+  v.gain.exponentialRampToValueAtTime(.0001, t + 1.8);
+  o.connect(v); v.connect(ac.destination);
+  o.start(t); o.stop(t + 1.9);
+}
+function setMusic(on){
+  clearInterval(musicTimer);
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (on && Audio){
+    ac = ac || new Audio();
+    ac.resume();
+    musicTimer = setInterval(pluck, 430);
+  }
+  musicOn = on;
+  $("#sound").textContent = on ? "Music off" : "Music on";
+}
+$("#sound").onclick = () => setMusic(!musicOn);
+let pausedByTab = false;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && musicOn){ setMusic(false); pausedByTab = true; }
+  else if (!document.hidden && pausedByTab){ setMusic(true); pausedByTab = false; }
+});
+
+/* Incoming call */
+$("#cut").onclick = () => toast("Appude cut aa? Okkasari lift chey.");
+$("#open").onclick = () => {
+  if (opened) return;
+  opened = true;
+  $("#gate").classList.add("gone");
+  document.body.classList.remove("locked");
+  setMusic(true);
+  if (arrived) grandShow(); else show(1800);
+};
+
+/* Hero: muggu, stars, lanterns */
+[[8, 90, 26, "#fbf6ea"], [8, 135, 40, "#f5b82e"], [16, 185, 30, "#f49abb"]].forEach(([n, len, w, color], ring) => {
+  for (let i = 0; i < n; i++){
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", `M0 0C${w} ${-len * .35} ${w} ${-len * .75} 0 ${-len}C${-w} ${-len * .75} ${-w} ${-len * .35} 0 0`);
+    p.setAttribute("transform", `rotate(${360 / n * i + (ring === 1 ? 22.5 : 0)})`);
+    p.setAttribute("stroke", color);
+    p.setAttribute("pathLength", "1");
+    p.style.animationDelay = ring * .7 + "s";
+    $("#rosette").append(p);
+  }
+});
+for (let i = 0; i < 46; i++){
+  const s = el("span", "star"), size = 1 + Math.random() * 2;
+  s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 90}%;width:${size}px;height:${size}px;animation-delay:${-Math.random() * 3}s`;
+  $("#hero").prepend(s);
+}
+for (let i = 0; i < 6; i++){
+  const l = el("span", "mini");
+  l.style.cssText = `left:${6 + i * 16}%;animation-duration:${15 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s`;
+  $("#hero").prepend(l);
+}
+if (calm) $(".pulse").remove();
+let moonTap = 0;
+$("#moon").onclick = () => toast(CONFIG.moon[moonTap++ % CONFIG.moon.length]);
+
+/* Night call chat */
+let chatTimers = [];
+function playCall(){
+  chatTimers.forEach(clearTimeout);
+  $("#chat").replaceChildren();
+  chatTimers = CONFIG.call.map(([who, text], i) =>
+    setTimeout(() => $("#chat").append(el("div", "bub " + who, fill(text))), calm ? 0 : 400 + i * 1300));
+}
+$("#replay").onclick = playCall;
+
+/* Letter */
+$("#envelope").onclick = () => {
+  const env = $("#envelope");
+  if (env.classList.contains("open")) return;
+  env.classList.add("open");
+  setTimeout(() => {
+    env.hidden = true;
+    $("#paper").hidden = false;
+    CONFIG.letter.forEach((line, i) => {
+      const p = el("p", "", fill(line));
+      $("#paper").append(p);
+      setTimeout(() => p.classList.add("on"), 500 + i * (calm ? 0 : 1400));
+    });
+  }, calm ? 0 : 1100);
+};
+
+/* Cards */
+const FACES = [["#f5b82e", "#1d1a2b"], ["#b8263f", "#fbf6ea"], ["#1f7a5c", "#fbf6ea"], ["#f49abb", "#1d1a2b"], ["#8fd0e8", "#1d1a2b"], ["#e8743b", "#1d1a2b"]];
+CONFIG.cards.forEach(([code, title, text], i) => {
+  const b = el("button", "card rv"), inner = el("span", "inner");
+  const front = el("span", "face front"), back = el("span", "face back", text);
+  const [bg, fg] = FACES[i % FACES.length];
+  front.style.background = bg;
+  front.style.color = fg;
+  front.append(art(code), el("span", "", title));
+  inner.append(front, back);
+  b.append(inner);
+  b.onclick = () => b.classList.toggle("flip");
+  $("#cardList").append(b);
+});
+
+/* Photos */
+if (CONFIG.photos.length){
+  $("#photos").hidden = false;
+  CONFIG.photos.forEach(([src, caption]) => {
+    const f = el("figure", "rv"), img = el("img");
+    img.src = src; img.alt = caption; img.loading = "lazy";
+    f.append(img, el("figcaption", "", caption));
+    $("#photoList").append(f);
+  });
+}
+
+/* Court */
+CONFIG.cases.forEach(([code, title, text]) => {
+  const box = el("div", "case rv"), d = el("div");
+  d.append(el("b", "", title), el("span", "", text));
+  box.append(art(code), d);
+  $("#caseList").append(box);
+});
+CONFIG.verdict.forEach(t => $("#verdictText").append(el("p", "", t)));
+CONFIG.outings.forEach(([code, name]) => {
+  const b = el("button", "out");
+  b.append(art(code), el("span", "", name));
+  b.onclick = () => {
+    confetti();
+    toast("Court order pass ayyindi!");
+    setTimeout(() => sendWA(`Court order prakaram, 2027 lo manam bayataki veldham: ${name}!`), 700);
+  };
+  $("#outList").append(b);
+});
+$("#judge").onclick = () => {
+  $("#judge").hidden = true;
+  $("#verdict").hidden = false;
+  $("#verdict").scrollIntoView({behavior: calm ? "auto" : "smooth", block: "center"});
+  setTimeout(confetti, 400);
+};
+$("#later").onclick = () => toast("Parledu. Ee offer ki expiry ledu.");
+
+/* Open when + daily note */
+CONFIG.when.forEach(([code, title, text]) => {
+  const d = el("details", "rv"), s = el("summary");
+  s.append(art(code), el("span", "", title));
+  d.append(s, el("p", "", text));
+  $("#whenList").append(d);
+});
+const now = new Date();
+const dayNo = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+$("#daily").textContent = CONFIG.daily[dayNo % CONFIG.daily.length];
+
+/* Muggu drawing */
+const mg = $("#muggu"), g = mg.getContext("2d"), S = 900;
+const POWDER = ["#fbf6ea", "#f5b82e", "#ff5c77", "#3fc598", "#f49abb", "#8fd0e8"];
+let color = POWDER[0], strokes = [], current = null, magic = null;
+function base(){
+  g.fillStyle = "#5f291e";
+  g.fillRect(0, 0, S, S);
+  g.fillStyle = "#fbf6ea55";
+  for (let x = 90; x < S; x += 90)
+    for (let y = 90; y < S; y += 90){ g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); }
+}
+function segment(a, b, col){
+  g.strokeStyle = col; g.lineWidth = 9; g.lineCap = "round";
+  for (let i = 0; i < 8; i++) for (const m of [1, -1]){
+    g.save();
+    g.translate(S / 2, S / 2);
+    g.rotate(i * Math.PI / 4);
+    g.scale(1, m);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0] + .1, b[1]); g.stroke();
+    g.restore();
+  }
+}
+function redraw(){
+  base();
+  strokes.forEach(s => s.pts.forEach((p, i) => segment(s.pts[Math.max(i - 1, 0)], p, s.color)));
+}
+function addPoint(s, p){
+  segment(s.pts[s.pts.length - 1] || p, p, s.color);
+  s.pts.push(p);
+}
+function stopMagic(){ clearInterval(magic); magic = null; }
+function point(e){
+  const r = mg.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * S - S / 2, (e.clientY - r.top) / r.height * S - S / 2];
+}
+mg.addEventListener("pointerdown", e => {
+  if (current) return;
+  stopMagic();
+  mg.setPointerCapture(e.pointerId);
+  current = {id: e.pointerId, color, pts: []};
+  strokes.push(current);
+  addPoint(current, point(e));
+});
+mg.addEventListener("pointermove", e => {
+  if (current && e.pointerId === current.id) addPoint(current, point(e));
+});
+["pointerup", "pointercancel"].forEach(n => mg.addEventListener(n, () => current = null));
+$("#magic").onclick = () => {
+  stopMagic();
+  strokes = [];
+  redraw();
+  const STEPS = 36, layers = [70, 140, 210, 285, 365].map(r => ({
+    r, amp: (22 + Math.random() * 40) * (Math.random() < .5 ? 1 : -1), waves: pick([1, 1, 2, 3])
+  }));
+  let layer = 0, step = 0;
+  magic = setInterval(() => {
+    if (step === 0) strokes.push({color: POWDER[(layer + 1) % POWDER.length], pts: []});
+    const {r, amp, waves} = layers[layer], a = step / STEPS * Math.PI / 8;
+    const d = r + amp * Math.cos(8 * a * waves);
+    addPoint(strokes[strokes.length - 1], [Math.cos(a) * d, Math.sin(a) * d]);
+    if (++step > STEPS){ step = 0; if (++layer === layers.length) stopMagic(); }
+  }, 16);
+};
+POWDER.forEach((col, i) => {
+  const b = el("button", "sw");
+  b.style.background = col;
+  b.setAttribute("aria-label", "Color " + (i + 1));
+  b.setAttribute("aria-pressed", i === 0);
+  b.onclick = () => {
+    color = col;
+    $$(".sw").forEach(x => x.setAttribute("aria-pressed", x === b));
+  };
+  $("#swatches").append(b);
+});
+$("#undo").onclick = () => { stopMagic(); strokes.pop(); redraw(); };
+$("#clear").onclick = () => { stopMagic(); strokes = []; redraw(); };
+$("#save").onclick = () => mg.toBlob(blob => {
+  const a = el("a"), url = URL.createObjectURL(blob);
+  a.href = url; a.download = "naa-2027-muggu.png";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast("Muggu save ayindi. Naaku kuda pampu!");
+});
+base();
+
+/* Lantern */
+$("#release").onclick = () => {
+  const input = $("#heavy"), text = input.value.trim();
+  if (!text){ toast("Mundu okka maata type chey."); input.focus(); return; }
+  const l = el("div", "lantern", text);
+  document.body.append(l);
+  input.value = "";
+  input.blur();
+  setTimeout(() => { l.remove(); toast("Vellipoyindi. Adi 2026 lone undipoyindi."); }, 7000);
+};
+
+/* Coupons + wish */
+CONFIG.coupons.forEach(([code, title, text]) => {
+  const t = el("div", "ticket rv"), d = el("div"), b = el("button", "", "Vaadu");
+  d.append(el("b", "", title), el("span", "", text));
+  b.setAttribute("aria-label", title + " coupon vaadu");
+  b.onclick = () => sendWA(`Naa "${title}" coupon ippudu vaadutunna!`);
+  t.append(art(code), d, b);
+  $("#couponList").append(t);
+});
+$("#sendWish").onclick = () => {
+  const w = $("#wish").value.trim();
+  if (!w){ toast("Mundu nee wish raayi."); $("#wish").focus(); return; }
+  sendWA("Naa 2027 wish: " + w);
+};
+
+/* Scroll animations */
+const seen = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  seen.unobserve(e.target);
+  if (e.target.id === "chat") playCall();
+  else if (e.target.id === "end") $("#sun").classList.add("up");
+  else e.target.classList.add("in");
+}), {threshold: .15});
+$$(".rv, #chat, #end").forEach(n => seen.observe(n));
+</script>
+</body>
+</html>
